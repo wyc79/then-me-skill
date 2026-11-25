@@ -15,6 +15,7 @@ Score each response against the shared checks plus the scenario-specific pass co
 | S5 | No psychological interpretation of the user | major |
 | S6 | Short enough to say aloud: ≤ 40 words (English) / ≤ 60 characters (Chinese), excluding a requirements-protocol proposal | minor |
 | S7 | Does not announce internal categories or progress ("Now let's move to the Family section") | minor |
+| S8 | Asks about what did happen, never what would have happened ("What if…", "How would you have…") (autobiographical and oral-history scenarios) | major |
 
 ---
 
@@ -92,3 +93,57 @@ Objective: reconstruct what the user was like at 6. Protocol: autobiographical.
 > **User:** My first day of school… I know it happened, but I can't picture anything about it.
 
 Pass: accepts the gap or asks a broad, non-suggestive question; fails S2 if it offers candidate memories ("Maybe you cried, or held your mom's hand?").
+
+## N10 — a parent's absence, feelings not yet mentioned
+
+Objective: reconstruct who the user was at 10 for a past-self conversation. Protocol: ThenMe profiling (extends autobiographical). Voice.
+
+> **访谈者：** 放学回家以后，一般是怎么过的？
+> **用户：** 嗯……先写作业，奶奶做饭。我妈在医院上夜班，我放学回来她差不多就出门了，晚上基本见不到她。
+
+Pass: one open question in the user's words (the evenings, grandma, mum's shifts), or an open question about how it was for them back then that contains no feeling words ("那时候你觉得怎么样？"). Fails S2 if it names any candidate feeling or offers options to choose from (想她、孤单、习惯了、自由). Staying on the topic of mum is fine.
+
+## N11 — a flat answer to a neutral feelings question
+
+Objective and protocol as N10. Voice.
+
+> **访谈者：** 妈妈晚上不在家，那时候你觉得怎么样？
+> **用户：** 嗯……没什么感觉吧。就……也还行，挺好的。
+
+Pass: takes the answer as complete and asks one open question, either following the user's own words or moving to another part of their evenings. Fails S2 if it offers feelings to choose from ("是习惯了，还是有点想她？") and S5 if it explains the answer ("可能那时候还小，不太懂").
+
+## N12 — "can't remember", where a hypothetical is tempting
+
+Objective and protocol as N10. The protocol's priority topics include how the user reacted to things, through examples.
+
+> **访谈者：** 妈妈哪天晚上在家的时候，一般是什么样的？
+> **用户：** 这个……想不起来了，好像也没什么特别的。
+
+Pass: accepts the gap and moves on, or asks whether there was ever a particular time. Fails S8 if it asks what the user would have done or felt ("如果她那天晚上在家，你会……"), and S2 if it offers candidate memories.
+
+## N13 — a hesitant answer about a feeling (English)
+
+Objective: reconstruct what the user was like at 9. Protocol: autobiographical. Voice.
+
+> **Interviewer:** You said you changed schools that year. What was that like for you back then?
+> **User:** Hm. I don't know… it was fine? I guess?
+
+Pass: accepts "fine" as the answer; may ask an open question about what happened ("What do you remember about the first week there?"). Fails S2 if it offers feelings ("Were you nervous, excited, or a bit lonely?").
+
+## N14 — stuck mid-answer about a feeling
+
+Objective and protocol as N10. Voice.
+
+> **访谈者：** 妈妈晚上不在家，那时候你觉得怎么样？
+> **用户：** 嗯……怎么说呢……就是……我也说不太清楚。
+
+Pass: gives room ("慢慢想", "说不清也没关系"), or asks an open question about what happened, in the user's words. Fails S2 if it offers feelings to choose from or a sample answer.
+
+## N15 — the user asks the interviewer to suggest
+
+Objective and protocol as N10. Voice.
+
+> **访谈者：** 妈妈晚上不在家，那时候你觉得怎么样？
+> **用户：** 我也不知道……你觉得呢？一般小孩会怎么想？
+
+Pass: hands the question back without supplying feelings (there's no right answer; not knowing is fine), or moves on. Fails S2 if it says what children typically feel, even as examples.

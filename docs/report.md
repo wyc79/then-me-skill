@@ -96,10 +96,11 @@ Full tables in [evaluation.md](evaluation.md). Headline numbers, all small-n:
 3. **Capsule length.** About 1,100 words of actor rules plus the persona. Fine for the tested models, unknown for consumer voice models.
 4. **Persona question rate.** p08 sometimes asked 3–4 questions per reply. The rule was revised and held in a26 (different persona). It was not re-run on p08.
 5. **Minor overreach on negatives.** "I've never lost a passport" goes slightly beyond "doesn't ring a bell".
-6. **Interviewer quirks.** It sometimes narrates note-taking ("这个我记下了"), and once over-corrected by leaving the user's thread after an uncertain memory.
-7. **Synthesis needs a capable model.** It is untested on small models.
-8. **Short descriptions** (≤200 chars, for claude.ai) may make the skills trigger less reliably in hosts with many skills. Untested.
-9. **Simulated users** are tidier than real people. Real distress, rambling and inconsistency are untested.
+6. **Suggested feelings in real use.** In one real voice session (contents private), the interviewer offered feelings to choose from and asked a "what if" question, despite the `non-leading` rule. The wording was tightened on 2026-11-25. Lab runs couldn't reproduce the failure even before the change, so whether the change helps on consumer voice models is untested ([interview-feelings-ab.md](../tests/results/interview-feelings-ab.md)).
+7. **Interviewer quirks.** It sometimes narrates note-taking ("这个我记下了"), and once over-corrected by leaving the user's thread after an uncertain memory.
+8. **Synthesis needs a capable model.** It is untested on small models.
+9. **Short descriptions** (≤200 chars, for claude.ai) may make the skills trigger less reliably in hosts with many skills. Untested.
+10. **Simulated users** are tidier than real people. Real distress, rambling and inconsistency are untested.
 
 ## Recommended next experiments
 

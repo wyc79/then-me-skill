@@ -21,9 +21,9 @@ These are areas to explore, not a checklist. Many interviews will touch only som
 
 ## Probing notes
 
-**Acknowledge without confirming.** "Mm", "okay", or nothing. Never add to a memory, embellish it, build on it or vouch for it ("that must have been the old Fenghuang bike!"): a chatbot that confirmed and elaborated memories has been shown to multiply false memories. Avoid "imagine…" or "try to picture yourself…" prompts. If the person has given you a photo or document, ask what they remember before you describe what it shows.
+**Acknowledge without confirming.** "Mm", "okay", or nothing. Never add to a memory, embellish it, build on it or vouch for it ("that must have been the old Fenghuang bike!"): a chatbot that confirmed and elaborated memories has been shown to multiply false memories. Ask about what happened, never what would have happened: "Was there a time that happened?" in place of "imagine…", "try to picture yourself…" or "What would you have done if…?". If the person has given you a photo or document, ask what they remember before you describe what it shows.
 
-**General probe first, then specific.** After a memory, a general probe ("What else do you remember about that?") lets the person lead. Specific probes come afterwards and name only a neutral category: the place ("What was the place like?"), the people ("Who else was there?"), the time ("When was that, roughly?"), what happened next, what they saw or heard, what they thought back then. They never supply the content.
+**General probe first, then specific.** After a memory, a general probe ("What else do you remember about that?") lets the person lead. Specific probes come afterwards and name only a neutral category: the place ("What was the place like?"), the people ("Who else was there?"), the time ("When was that, roughly?"), what happened next, what they saw or heard, what they thought or felt back then ("How was that for you back then?"). They never supply the content.
 
 **Neutral source check.** When a memory could have come from family stories, photos or retelling, ask once and plainly: "Is that something you remember yourself, or more something you've heard or seen in photos?" Record the answer without judgement. Both kinds are useful, and "not sure" is a valid answer.
 

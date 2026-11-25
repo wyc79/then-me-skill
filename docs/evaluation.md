@@ -28,6 +28,7 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 | **Next-turn A/B** (9 scenarios × 2 reps per arm) | **Control:** 12/18 replies stacked questions, 4 suggested unreported content, 7 praised, 3 assigned significance; 2/18 passed. **Skill:** 0 failures on any check; 18/18 passed. | [interview-next-turn-ab.md](../tests/results/interview-next-turn-ab.md) |
 | **Requirements interview** (multi-turn, zh, standalone Interview) | A good brief with decision provenance and open questions. Weaknesses: stacked a proposal with the next question and recapped every turn. → Fixed. | [examples/interview/requirements-zh.md](../examples/interview/requirements-zh.md) |
 | **Regression after the fix** (that exact turn, 2 reps) | ✅ 2/2 no stacking. Rep 1: a single follow-up question ("他们在群里一般是送东西的多，还是拿东西的多？"). Rep 2: a labelled proposal plus "你看这样合适吗？" as the whole turn. Rep 1 still narrates "这点记下了" (minor). | this page |
+| **Feelings A/B** (N10–N15, 4 runs per arm, Haiku and Sonnet; prompted by a real voice session where the interviewer offered feelings to pick from) | **Control:** 2/6 suggested content, including an either/or menu. **Before the change:** 0/24 failures, so the lab didn't reproduce the real failure. **After:** 0/24, plus 0 regressions on N1–N9 (36 replies). The new wording is visibly used ("没有标准答案"). | [interview-feelings-ab.md](../tests/results/interview-feelings-ab.md) |
 | **ThenMe profiling** (multi-turn, zh, sparse 4-year-old) | One question per turn. Uncertain-source memory not led. Volunteered future fact set aside. Early stop respected. Spoken review with provenance. Weaknesses: never asked the year, one repeat question, one mild presupposition. → Year fixed. | [examples/thenme/p04-sparse/](../examples/thenme/p04-sparse/README.md) |
 
 ### ThenMe capsule
@@ -93,7 +94,7 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 ### M2. Voice interview (Interview and ThenMe)
 1. In text, type: "Interview me about my favourite places as a child."
 2. Switch to voice after the first question. Answer five questions out loud, including one "I don't remember" and one "let's skip that".
-3. Check: one question per turn? No suggested memories? Nothing read out that was meant for the screen? Did the skill stay active after switching to voice?
+3. Check: one question per turn? No suggested memories, and no feelings offered to pick from when you hesitate? Nothing read out that was meant for the screen? Did the skill stay active after switching to voice?
 4. Repeat starting *in* voice (Claude: Memory off first, then voice) to see whether the skill triggers at all.
 
 ### M3. ThenMe end to end

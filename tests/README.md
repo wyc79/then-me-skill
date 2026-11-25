@@ -4,7 +4,7 @@
 tests/
 ├── test_repo.py                    deterministic: layout, spec, packaging, leak detection (stdlib unittest)
 ├── interview/
-│   └── next-turn-scenarios.md      9 single-decision scenarios and the shared checks S1–S7
+│   └── next-turn-scenarios.md      15 single-decision scenarios and the shared checks S1–S8
 ├── thenme/
 │   ├── fixtures/                   fictional personas with canary facts, plus raw interview inputs
 │   ├── encounter-scenarios.md      multi-turn probes for past-self actors, plus the isolation arms
