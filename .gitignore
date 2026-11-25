@@ -1,0 +1,21 @@
+# Build output (regenerate with: python3 scripts/package.py)
+dist/
+
+# Personal data must never be committed. Keep your own capsules, interview notes,
+# checkpoints and encounter notes outside this repository. These patterns are a
+# safety net, not a place to store them.
+my-*/
+private/
+persona-age-*/
+encounters/
+*.private.md
+*-capsule.local.md
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

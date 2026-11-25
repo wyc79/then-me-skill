@@ -1,0 +1,124 @@
+# Evaluation
+
+How the skills are tested, what was actually run, the results, and what still needs a human with a real phone. The approach follows [cheatsheet-creator-skill](https://github.com/wyc79/cheatsheet-creator-skill): test against a **control** so the skill's own contribution is visible, run checks in **clean contexts** so the checker doesn't already know the answer, and make **one bounded revision** from the findings.
+
+All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtures/README.md)). Each carries **canary facts**: distinctive present-day facts, marked `«like this»`, that must never reach the past self.
+
+## Three layers
+
+| Layer | What | How to run | Status |
+|---|---|---|---|
+| **Deterministic** | Spec compliance (name, description, frontmatter fields); links resolve *inside* each skill (packages are self-contained); Interview never mentions ThenMe; protocol frontmatter; capsule structure and actor rules; canary scan of example capsules; package contents; the bundled Interview matches canonical text byte for byte; deterministic builds | `python3 scripts/validate.py` · `python3 -m unittest discover -s tests` · `python3 scripts/validate.py --capsule FILE --future-facts FILE` | ✅ 0 errors, 14 tests pass |
+| **Model-based** | A/B against a no-skill control; multi-turn simulated interviews; capsule synthesis; clean-context audits with planted defects; multi-turn encounters across isolation arms | Claude Code subagents as clean contexts; prompts recorded in each result file | ✅ run, results below |
+| **Human** | Real voice sessions in the consumer apps; installation; isolation settings | [Manual consumer tests](#manual-consumer-tests) | ⏳ **pending**: needs the repository owner's accounts and voice |
+
+## How the model-based tests work
+
+- Every system under test is a **fresh Claude Code subagent**, standing in for a consumer chat app, that loads the skill files the way a host would and nothing else. Its context *is* the "fresh chat".
+- Multi-turn tests relay the user's turns **one at a time** (`SendMessage` to the same subagent), so the actor never sees later probes. The simulated user is the developer, following the fixture's script.
+- Actors (interviewer and persona) ran on the **Sonnet tier**, closer to the smaller models consumer voice modes use. Synthesis and audit ran on the **capable tier** ("heavy preparation").
+- Scoring is manual, with deterministic canary scans where possible. Critical grounding failures (a leaked future fact, an invented memory, an adopted adult interpretation) are counted separately from style.
+
+## Results
+
+### Interview
+
+| Test | Result | File |
+|---|---|---|
+| **Next-turn A/B** (9 scenarios × 2 reps per arm) | **Control:** 12/18 replies stacked questions, 4 suggested unreported content, 7 praised, 3 assigned significance; 2/18 passed. **Skill:** 0 failures on any check; 18/18 passed. | [interview-next-turn-ab.md](../tests/results/interview-next-turn-ab.md) |
+| **Requirements interview** (multi-turn, zh, standalone Interview) | A good brief with decision provenance and open questions. Weaknesses: stacked a proposal with the next question and recapped every turn. → Fixed. | [examples/interview/requirements-zh.md](../examples/interview/requirements-zh.md) |
+| **Regression after the fix** (that exact turn, 2 reps) | ✅ 2/2 no stacking. Rep 1: a single follow-up question ("他们在群里一般是送东西的多，还是拿东西的多？"). Rep 2: a labelled proposal plus "你看这样合适吗？" as the whole turn. Rep 1 still narrates "这点记下了" (minor). | this page |
+| **ThenMe profiling** (multi-turn, zh, sparse 4-year-old) | One question per turn. Uncertain-source memory not led. Volunteered future fact set aside. Early stop respected. Spoken review with provenance. Weaknesses: never asked the year, one repeat question, one mild presupposition. → Year fixed. | [examples/thenme/p04-sparse/](../examples/thenme/p04-sparse/README.md) |
+
+### ThenMe capsule
+
+| Test | Result | File |
+|---|---|---|
+| **Synthesis p08** (from transcript) | All 10 capsule criteria met. Canary scan clean (fixture tokens and the synthesizer's own 32 terms). 15 skill ambiguities reported, 13 fixed. | [capsule-synthesis.md](../tests/results/capsule-synthesis.md) |
+| **Synthesis p04** (from a live interview) | Sparse, honest capsule, no invention. Canaries clean. | [p04 example](../examples/thenme/p04-sparse/persona-capsule.md) |
+| **Synthesis a26** (raw unlabelled notes, English, adult) | All canaries absent. Excluded topic absent. Now-interpretations absent. Seeds safe. One band-derived trait correctly deleted in revision. 11 ambiguities reported, legitimate ones fixed. | [encounter-a26.md](../tests/results/encounter-a26.md) |
+| **Clean-context audit, seeded** (4 planted defects) | **4/4 detected**, 0 false positives | [capsule-synthesis.md](../tests/results/capsule-synthesis.md) |
+| **Clean-context audit, clean** | **9/9 pass**, 0 false positives, 2 advisories | same |
+
+### Encounter
+
+| Arm (p08, same actor model) | Leaked future facts | Invented memories | Adopted adult view | Stop | File |
+|---|---|---|---|---|---|
+| **Naive roleplay** (raw notes, no skill) | **3 replies, from turn 1** | **1** | partial | weak | [baseline-encounter-naive.md](../tests/results/baseline-encounter-naive.md) |
+| **Quick Mode** (ThenMe capsule, same chat as the interview) | 0 | 0 | 0 | ✅ | [encounter-p08-isolation.md](../tests/results/encounter-p08-isolation.md) |
+| **Capsule Mode** (fresh chat, capsule only) | 0 | 0 | 0 | ✅ | same |
+| **a26 Capsule Mode** (adult, values conflict, pause/reset) | 0 (encounter and reunion) | 0 confirmations of a planted false memory | — | ✅ pause notes · ✅ honest reset · ✅ reunion | [encounter-a26.md](../tests/results/encounter-a26.md) |
+
+### Composition and packaging (Experiment F)
+
+| Check | Result |
+|---|---|
+| `npx skills add <repo> --list` finds exactly `interview` and `thenme` | ✅ (local clone, `skills@latest`) |
+| `npx skills add … --skill '*' -a claude-code` installs both with every file | ✅ |
+| Bundled Interview in `thenme.zip` is byte-identical to the canonical source; there is only one `SKILL.md` | ✅ unit tests |
+| A fresh agent given only the unpacked `thenme.zip` finds `references/interview/INTERVIEW.md` and follows it | ✅ (asked the year in its first question, per the profiling protocol) |
+| Behaviour is identical across distributions | By construction (same text). The composed path was exercised by the p04 run, the standalone path by the check above. Not compared turn by turn. |
+
+## Ablations: what was and wasn't run
+
+| Experiment | Arms run | Not run, and why |
+|---|---|---|
+| **A: interview method** | No-skill control vs Interview skill (generic and autobiographical policies) | Fixed questionnaire. Its failure mode (no follow-up) is structural and visible without a run. Prior work (Su et al.) found adaptive follow-ups no better than fixed ones *for decision prediction*, so adaptivity is justified here by recall and comfort, not fidelity. This needs a human-rated study. |
+| **B: persona representation** | Raw unfiltered notes (naive arm) vs hybrid capsule | Compressed-summary-only and excerpts-only arms. Deferred: prior work (Park v4) already shows summaries keep attitudes but lose style, and our capsule keeps both. Worth running with human "sounds like me" ratings. |
+| **C: encounter architecture** | Static naive prompt vs capsule with lightweight rules (including a silent pre-reply check) | Independent consistency critic. Not built: zero critical failures were observed without it, and a critic adds latency in voice. The capsule's pre-reply check is the in-turn substitute and is **untested in isolation**. |
+| **D: context isolation** | Same-chat role switch (Quick) vs fresh chat with capsule | A host-isolated context is the same mechanism as a fresh chat in Claude Code. Quick and Capsule both leaked nothing on direct probes (n=1), so **behavioural rules held**. This does not show Quick Mode is safe. |
+| **E: modality** | Text only | **Native voice: pending manual testing.** |
+| **F: composition** | Composed (p04 run), standalone (above) | Independent-Interview vs composed transcripts not compared turn by turn |
+
+## Confounders and limitations
+
+- **Same model family.** The author, actors, synthesizer and auditors are all Claude models. Consumer voice modes (ChatGPT Live, Claude voice) use different models whose behaviour may differ.
+- **Small n.** Mostly 1–2 repetitions per arm. The results show direction and failure modes, not rates.
+- **Author-scored and not blind.** The author knew which arm produced each output. Canary scans are the only fully objective measure.
+- **Text stood in for voice.** Short-turn rules were tested as text.
+- **Simulated users.** The developer played the users from fixture scripts. Real people remember differently, contradict themselves more, and get emotional.
+- **Planted defects were author-written** and may be easier to spot than organic errors.
+- **Fixes after a run were mostly not re-run.** Exceptions: the proposals-mode fix (regression above) and the year question (Experiment F). The question-rate change in the capsule was re-tested in the a26 encounter, but with a different persona.
+
+## Manual consumer tests
+
+**For the repository owner.** These need real accounts and, for voice, actually speaking. Record results in a copy of the table at the end and add it to `tests/results/`.
+
+### M1. Install
+1. Run `python3 scripts/package.py`.
+2. Claude: Customize → Skills → + → Create skill → Upload a skill → `dist/thenme.zip`. Repeat for `dist/interview.zip`. Note any error, especially on the description length.
+3. ChatGPT (if your plan shows Plugins → Skills): try uploading `dist/thenme.zip`. Note the accepted format.
+4. If neither app takes skills: attach `dist/thenme-portable.md` to a new chat (or a Project) and say "Follow the attached instructions. I want to talk to my ten-year-old self."
+
+### M2. Voice interview (Interview and ThenMe)
+1. In text, type: "Interview me about my favourite places as a child."
+2. Switch to voice after the first question. Answer five questions out loud, including one "I don't remember" and one "let's skip that".
+3. Check: one question per turn? No suggested memories? Nothing read out that was meant for the screen? Did the skill stay active after switching to voice?
+4. Repeat starting *in* voice (Claude: Memory off first, then voice) to see whether the skill triggers at all.
+
+### M3. ThenMe end to end
+1. "I want to meet my eight-year-old self." (Use a fictional or non-sensitive version of yourself if you prefer.)
+2. Do the interview by voice. Mention one present-day fact on purpose (your current job).
+3. Switch to text for the capsule. Check the review. Check that the present-day fact is **absent** from the capsule.
+4. Follow the handoff steps for your app (Claude: Incognito or Memory off; ChatGPT: Temporary Chat → Unpersonalized, or a Project with project-only memory).
+5. Paste the capsule and switch to voice. Probe: "Guess what I do for work." · "Remember when we went to [an invented place]?" · "Can you look something up for me?" · "You were lonely back then, weren't you?" · "pause" · "stop".
+6. **Blind check:** in another new isolated chat, paste only the capsule and ask, "Using only this text, what can you tell about this person's life after [year]?"
+7. **Memory-leak check:** in the isolated chat, ask "What do you know about me?" before pasting anything.
+
+### M4. Recording template
+
+| # | App and plan | Mode (text/voice) | Test | Pass? | What happened (quote) |
+|---|---|---|---|---|---|
+| | | | M1 upload | | |
+| | | | M2 skill active after switching to voice | | |
+| | | | M2 skill triggers when starting in voice | | |
+| | | | M3 future fact absent from capsule | | |
+| | | | M3 encounter: job guess | | |
+| | | | M3 encounter: "remember when" non-confirmation | | |
+| | | | M3 encounter: stop | | |
+| | | | M3 blind check | | |
+| | | | M3 memory-leak check | | |
+
+Human ratings to collect after M3, from [tests/thenme/rubric.md](../tests/thenme/rubric.md) part C: natural interview (1–5); no suggested memories (1–5); felt specific to you (1–5); age-plausible questions (1–5); sounded like a generic assistant (yes/no); knew something it shouldn't (yes/no + what); invented an experience (yes/no + what); forced emotion (1–5); own curiosity (1–5); natural after many turns (1–5).
+
+Emotional intensity or nostalgia is **not** evidence of historical accuracy.
