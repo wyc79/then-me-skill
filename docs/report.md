@@ -156,6 +156,8 @@ Full tables in [evaluation.md](evaluation.md). Headline numbers, all small-n:
 - The progress answer on Haiku and Sonnet; the sufficiency notice on Sonnet only (1 of 2).
 - The validator for version 2 capsules, plus 4 new unit tests (18 in all).
 - A personal encounter (p08) on the version 2 template: 9/9.
+- A light moderator for two-persona encounters (outline, no prepared questions): one Level 3 run, plus a decision test where the revised guidance stopped a repeated question (0/3, against 2/4 before) ([details](../tests/results/moderator-light.md)).
+- A later persona keeps the public positions of its earlier years: 0/2 runs with the old synthesis rule, 2/2 with the new one ([details](../tests/results/wjw-early-views-fix.md)).
 
 ### Implemented but not verified
 

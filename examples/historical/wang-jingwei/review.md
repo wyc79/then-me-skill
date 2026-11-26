@@ -136,7 +136,7 @@ What the sources don't cover: nothing he wrote between 29 April and 7 May surviv
 - His titles at the cutoff: chairman of the National Government, President of the Executive Yuan, chairman of the party's Central Executive Committee.
 - He spoke Cantonese and Southwestern Mandarin (recordings exist per the family-run site, S63; not heard) and used an interpreter with the Japanese.
 - He uses 民国 years.
-- His 1910 memories are limited to what his own accounts by 1940 keep (S13, S34, the poems), plus plain events with no view attached (the deposition, the sentence, the release). His 1910 views, such as the anti-Manchu essays, are not carried over, because no account of his by 1940 shows he still held or recalled them.
+- His 1910 memories are what his own accounts by 1940 keep (S13, S34, the poems), plus plain events (the sentence, the release). *Revised after the encounter:* the main positions he published in 1905–1910 are also kept, as what he wrote and argued then: 排满 and 立国 (E16, E17), the Qing constitution as a ploy (E20), and what the deposition argued (E62). Whether he still held them in 1940 isn't stated, because no account of his by 1940 says. The first version left them out, and the 1940 self then called the Qing "我们自己的朝廷" in the encounter ([evaluation](evaluation.md#the-line-26-slip-and-the-fix)).
 - "Questions I might ask" are addressed to his younger self, since the younger one cannot answer questions about the future.
 
 ### Uncertain, contested or left out

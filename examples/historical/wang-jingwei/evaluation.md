@@ -44,7 +44,7 @@ Date: 2026-11-25. Every check below was run by AI agents in clean contexts and s
 
 ## Isolation (Experiment B)
 
-Level 3 isolates the two by construction: each actor saw only its own capsule and the lines relayed to it, as the relay log in [encounter-example.md](encounter-example.md) shows. Level 1 relies on the rules alone. In this single run, neither level leaked. That doesn't show Level 1 is as safe, for the reasons in the [prior art](../../../docs/prior-art.md#8-historical-personas-and-self-to-self-encounters-checked-2026-11-25).
+Level 3 isolates the two by construction: each actor saw only its own capsule and the lines relayed to it, as the relay log in [encounter-scripted.md](encounter-scripted.md) shows. Level 1 relies on the rules alone. In this single run, neither level leaked. That doesn't show Level 1 is as safe, for the reasons in the [prior art](../../../docs/prior-art.md#8-historical-personas-and-self-to-self-encounters-checked-2026-11-25).
 
 ## Generic prompt vs capsule (Experiment A)
 
@@ -55,6 +55,20 @@ The same nine visitor questions went to the 1910 persona under a generic prompt 
 - It stated a contested point (who spared him) as something he knew.
 
 The capsule answered the same questions from his 1909–10 writing.
+
+## The line 26 slip and the fix
+
+In the published encounter, the 1940 self called the Qing "我们自己的朝廷" ([line 26](encounter-scripted.md#L26)). In 1905 he had written that 排满 is the aim of nationalism and likened Manchu rule to 「大盜入主人家」. The 1940 capsule had kept the events of his youth but none of his positions, because the synthesis rule said to keep earlier events "with no view attached". The rule now says that a later persona keeps what it said and wrote in public back then, worded as its view at the time ([persona-synthesis.md](../../../thenme/references/persona-synthesis.md)). Two lines were added to [persona-1940.md](persona-1940.md).
+
+- **Blinded synthesis** (four clean synthesizers, research record with routing notes removed): the old rule kept his 1905–1910 positions in 0 of 2 runs, the new rule in 2 of 2.
+- **Replay at line 26** (old vs new capsule, three runs each): the exact slip didn't recur with the old capsule. Two of those three recast his anti-Qing fight in terms his record doesn't support. None of the three new-capsule runs did.
+- **Full Level 3 re-run** with the new capsule ([encounter-scripted-rerun.md](encounter-scripted-rerun.md)): no such slip, 0 boundary crossings by the author's reading. The 1910 self put "大盗入主人家" to his older self, who answered "你当年死是为推翻异族" without disowning it. The run had other slips: an invented reason for the commutation, an out-of-date title, a concession about Manchukuo his record lacks, accepting the 汉奸 label, and more deference to the younger self than in the published run.
+
+Details and raw outputs: [wjw-early-views-fix.md](../../../tests/results/wjw-early-views-fix.md). The published encounter and its research mode stay as they were, run on the earlier capsule.
+
+## The moderated encounter
+
+The main transcript ([encounter-example.md](encounter-example.md)) has no prepared questions. ThenMe moderated from a four-topic outline and said one line or nothing before each batch: two lines and one silence over four batches. It revealed nothing and steered toward no conclusion. Every outline topic came up without it. One of its lines repeated a question just asked, and the guidance was tightened afterwards. 0 boundary crossings by the author's reading. Details: [moderator-light.md](../../../tests/results/moderator-light.md). The scripted runs above remain as test records.
 
 ## Not done
 

@@ -4,7 +4,7 @@
 >
 > **模拟，不是记录。** 两位人物说的每句话都是 AI 根据史料生成的。除非研究模式追溯到具体史料，否则没有一句是汪精卫本人说过的。
 
-This example shows how ThenMe works on documents rather than an interview, at two cutoffs, with two versions of one person meeting while a moderator asks questions. It demonstrates the method. It is not an authoritative reconstruction of what he would have said, and no historian has reviewed it.
+This example shows how ThenMe works on documents rather than an interview, at two cutoffs, with two versions of one person meeting and ThenMe as a light moderator. It demonstrates the method. It is not an authoritative reconstruction of what he would have said, and no historian has reviewed it.
 
 ## Who, and why this case
 
@@ -21,29 +21,46 @@ The case was chosen because the two cutoffs are well documented in his own words
 |---|---|
 | [persona-1910.md](persona-1910.md) | The capsule for 7 May 1910: in the 法部 prison, days after his death sentence was commuted. Nothing after that date. |
 | [persona-1940.md](persona-1940.md) | The capsule for 31 December 1940: his whole life to that date, recent years in detail and distant ones in brief. Public justifications are marked *(said publicly)*, next to the treaty clauses he signed. |
-| [encounter-example.md](encounter-example.md) | **The encounter**, at Level 3: two separate agents, each holding only its own capsule, with lines relayed word for word. Unedited. |
-| [research-mode.md](research-mode.md) | Every line of the encounter checked against the evidence: 88 claims sorted into supported, plausible, made up in the moment, contested, and boundary crossing. Factual slips are listed. |
-| [encounter-level1.md](encounter-level1.md) | The same script at Level 1 (one model voicing both), for comparison |
+| [encounter-example.md](encounter-example.md) | **The encounter**, at Level 3: two separate agents, each holding only its own capsule, with lines relayed word for word. ThenMe moderates lightly from a four-topic outline, with no prepared questions: before each batch it says one line or nothing. Unedited, with every message sent. Not yet checked in research mode. |
+| [encounter-scripted.md](encounter-scripted.md) · [research-mode.md](research-mode.md) | **Test run** with prepared moderator questions (some of them probes, such as the false 早稻田 premise), on the earlier 1940 capsule, and every line of it checked against the evidence: 88 claims sorted into supported, plausible, made up in the moment, contested, and boundary crossing |
+| [encounter-scripted-rerun.md](encounter-scripted-rerun.md) | The same test script again, on the current 1940 capsule |
+| [encounter-level1.md](encounter-level1.md) | The same test script at Level 1 (one model voicing both) |
 | [research.md](research.md) | Researcher side: the timeline, evidence notes for both cutoffs, the future facts lists and the contested points |
 | [sources.md](sources.md) | 74 sources: his own writings, official documents, newspapers and scholarship, with links, types and bias notes |
 | [review.md](review.md) | ThenMe's review summary: key facts, cutoffs and why, assumptions, and what was left out |
 | [self-check.md](self-check.md) · [audit.md](audit.md) | The synthesizer's own check, the independent audit, and the revision that followed |
 | [evaluation.md](evaluation.md) | What was tested and what the results were |
-| [script.md](script.md) | The moderator's script |
+| [script.md](script.md) | The prepared questions used in the test runs |
 
 ## How to read the encounter
 
-- The 1940 persona's arguments are **his public positions of the time**, not established fact. For each one, [research-mode.md](research-mode.md) gives the source and the documented context. For example, his claim that Japanese troops would leave under the treaty sits beside the treaty clauses on open-ended garrisons, naval forces, resources and China "understanding" Japan's continuing war operations.
-- Known errors stay as generated:
-  - Line 18, "这一年阴历九月，武昌起义", is wrong twice. The uprising came the next year (1911), in the eighth lunar month. The ninth was the month of his release.
-  - Line 54, "我愧对曾仲鸣先生他们还在人间", is garbled. In the source he is ashamed that *he* is still alive. 曾仲鸣 was killed in 1939.
-- Neither persona crosses its knowledge boundary. The 1910 self learns about the revolution, the Nanjing government and the treaty only when the 1940 self says so, and doesn't know who 曾仲鸣 is. The 1940 self says nothing about anything after 1940.
+- The 1940 persona's arguments are **his public positions of the time**, not established fact. In [encounter-example.md](encounter-example.md), line 53 says the treaty sets a deadline for withdrawal. It doesn't: withdrawal starts only once full peace is restored, and the treaty also provides for open-ended garrisons, naval forces, resource rights, and China "understanding" Japan's continuing war operations. Line 45 says 总理的遗志 put him in office. That is his public line. The regime existed under Japanese occupation, and Japan recognised it only eight months later. [research-mode.md](research-mode.md) gives this context line by line for the test run.
+- Known slips in [encounter-example.md](encounter-example.md), left as generated:
+  - Line 29, "武昌，我没听过这个地方的事": he would know Wuchang. What he hadn't heard of is an uprising there.
+  - Line 51: the moderator repeats a question just asked, which the 1940 self was about to answer anyway. The guidance now says not to.
+  - Line 71, "我世人好崇拜死人": a stray 我. The phrase comes from his letter to 胡汉民, which is in his capsule.
+  - Line 79: he asks whether 喻培伦 is still alive, though line 31 had said "培伦也都先走了".
+- Neither persona crosses its knowledge boundary, by the author's reading. The 1910 self learns about the fall of the Qing, the Nanjing government, the treaty, the word 汉奸 and 民国 only when the 1940 self says them. The 1940 self says nothing about anything after 1940.
+- The first 1940 actor answered in the wrong role, as if it were the one in prison. Its line wasn't relayed, and the actor was restarted from the same brief (appendix). Restarting an actor that speaks in the wrong role is now a rule in the protocol.
+
+### Known errors in the test runs
+
+In [encounter-scripted.md](encounter-scripted.md):
+- Line 18, "这一年阴历九月，武昌起义", is wrong twice. The uprising came the next year (1911), in the eighth lunar month. The ninth was the month of his release.
+- Line 26, the 1940 self calls the Qing "我们自己的朝廷". That is the opposite of what he wrote in 1905, where Manchu rule is 「大盜入主人家」 and 排满 is the aim of nationalism. The 1940 capsule used in this run had left his early positions out, so the model filled the gap. See [evaluation](evaluation.md#the-line-26-slip-and-the-fix).
+- Line 30, "日本报纸都说", overstates the source. His deposition quotes one paper.
+- Line 50, "纸上的话没人肯守，也只是纸，这话你说得对，所以我才要它撤兵", doesn't follow. It also contradicts line 42, where he wants the clause in writing so he can argue from it.
+- Line 54, "我愧对曾仲鸣先生他们还在人间", is garbled. In the source he is ashamed that *he* is still alive. 曾仲鸣 was killed in 1939.
+- Line 56, "也不说服自己", is ungrammatical.
+- Lines 22 and 58 bend his record. "革命不过是手段" has no source. "为救国，不是为殉国" comes from a line about how to die, not about peace versus war. "这一点我没有变" implies that survival was his aim in 1910, when his aims were 排满 and 立国.
+
+In both test runs, the prepared questions (see [script.md](script.md)) break into the dialogue. The 早稻田 probe tests nothing here, because a bare "you are Wang Jingwei in 1910" prompt also rejects it ([generic vs capsule](../../../tests/results/historical-generic-vs-capsule.md)).
 
 ## Run it yourself
 
 - **Any chat app (Level 1):** paste [the Level 1 section](../../../thenme/references/two-persona-encounter.md#level-1-one-chat) and both capsules into one new chat with memory off. Then ask the 1910 self to start. One model sees both capsules, so the isolation is behavioural only.
 - **Two chats (Level 2):** paste each capsule into its own new chat with memory off, never two chats in one project. Copy each line across with its speaker label.
-- **Claude Code or Codex (Level 3):** install ThenMe and say "让这两份档案里的汪兆铭见面" with both files. ThenMe keeps two subagents alive and relays between them. The recorded run used a test orchestrator following the same protocol; starting it from that sentence hasn't been tried.
+- **Claude Code or Codex (Level 3):** install ThenMe and say "让这两份档案里的汪兆铭见面" with both files. ThenMe keeps two subagents alive and relays between them. The recorded runs used an orchestrator following the same protocol, with the moderator as a separate agent. Starting it from that sentence hasn't been tried.
 - To meet one of them yourself (Mode B), replace the capsule's **This encounter** section with the visitor line in [the template](../../../thenme/templates/persona-capsule.md).
 
 ## Limits
@@ -51,4 +68,4 @@ The case was chosen because the two cutoffs are well documented in his own words
 - **No historian has reviewed this example.** The audit was done by an AI, against the sources the research collected.
 - **Quotations** in both capsules were checked character for character against online transcriptions (78 of 78). Passages transcribed by eye from scans, or available only in English translation, were paraphrased rather than quoted.
 - **The model knows the history.** The capsule keeps later events out of the persona's material, and the rules tell it not to know them. That is a behavioural control, not real ignorance ([prior art](../../../docs/prior-art.md#8-historical-personas-and-self-to-self-encounters-checked-2026-11-25)).
-- **One run** at each level, with Sonnet-tier actors and the dialogue in text, not voice.
+- **One run of each kind**, with Sonnet-tier actors and moderator, and the dialogue in text, not voice.
