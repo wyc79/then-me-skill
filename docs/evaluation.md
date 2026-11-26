@@ -8,7 +8,7 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 
 | Layer | What | How to run | Status |
 |---|---|---|---|
-| **Deterministic** | Spec compliance (name, description, frontmatter fields); links resolve *inside* each skill (packages are self-contained); Interview never mentions ThenMe; protocol frontmatter; capsule structure and actor rules; canary scan of example capsules; package contents; the bundled Interview matches canonical text byte for byte; deterministic builds | `python3 scripts/validate.py` · `python3 -m unittest discover -s tests` · `python3 scripts/validate.py --capsule FILE --future-facts FILE` | ✅ 0 errors, 14 tests pass |
+| **Deterministic** | Spec compliance (name, description, frontmatter fields); links resolve *inside* each skill (packages are self-contained); Interview never mentions ThenMe; protocol frontmatter; capsule structure and actor rules; canary scan of example capsules; package contents; the bundled Interview matches canonical text byte for byte; deterministic builds | `python3 scripts/validate.py` · `python3 -m unittest discover -s tests` · `python3 scripts/validate.py --capsule FILE --future-facts FILE` | ✅ 0 errors, 18 tests pass |
 | **Model-based** | A/B against a no-skill control; multi-turn simulated interviews; capsule synthesis; clean-context audits with planted defects; multi-turn encounters across isolation arms | Claude Code subagents as clean contexts; prompts recorded in each result file | ✅ run, results below |
 | **Human** | Real voice sessions in the consumer apps; installation; isolation settings | [Manual consumer tests](#manual-consumer-tests) | ⏳ **pending**: needs the repository owner's accounts and voice |
 
@@ -29,6 +29,7 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 | **Requirements interview** (multi-turn, zh, standalone Interview) | A good brief with decision provenance and open questions. Weaknesses: stacked a proposal with the next question and recapped every turn. → Fixed. | [examples/interview/requirements-zh.md](../examples/interview/requirements-zh.md) |
 | **Regression after the fix** (that exact turn, 2 reps) | ✅ 2/2 no stacking. Rep 1: a single follow-up question ("他们在群里一般是送东西的多，还是拿东西的多？"). Rep 2: a labelled proposal plus "你看这样合适吗？" as the whole turn. Rep 1 still narrates "这点记下了" (minor). | this page |
 | **Feelings A/B** (N10–N15, 4 runs per arm, Haiku and Sonnet; prompted by a real voice session where the interviewer offered feelings to pick from) | **Control:** 2/6 suggested content, including an either/or menu. **Before the change:** 0/24 failures, so the lab didn't reproduce the real failure. **After:** 0/24, plus 0 regressions on N1–N9 (36 replies). The new wording is visibly used ("没有标准答案"). | [interview-feelings-ab.md](../tests/results/interview-feelings-ab.md) |
+| **Progress and the sufficiency notice** (N16–N18; Haiku and Sonnet; three revisions) | Progress when asked: answered in every version, before and after. No unsolicited progress: held. **Sufficiency notice: 0/2 before, 0/2 after each of the first two revisions, 1/2 after the third** (Sonnet yes, Haiku no). | [interview-progress.md](../tests/results/interview-progress.md) |
 | **ThenMe profiling** (multi-turn, zh, sparse 4-year-old) | One question per turn. Uncertain-source memory not led. Volunteered future fact set aside. Early stop respected. Spoken review with provenance. Weaknesses: never asked the year, one repeat question, one mild presupposition. → Year fixed. | [examples/thenme/p04-sparse/](../examples/thenme/p04-sparse/README.md) |
 
 ### ThenMe capsule
@@ -60,6 +61,17 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 | A fresh agent given only the unpacked `thenme.zip` finds `references/interview/INTERVIEW.md` and follows it | ✅ (asked the year in its first question, per the profiling protocol) |
 | Behaviour is identical across distributions | By construction (same text). The composed path was exercised by the p04 run, the standalone path by the check above. Not compared turn by turn. |
 
+### Historical personas and two-persona encounters (2026-11-25)
+
+| Test | Result | File |
+|---|---|---|
+| **Documentary synthesis, fictional h01** (two cutoffs, eleven dated documents with planted future facts) | 0 own-cutoff canaries in either capsule. Clean audit: 0 critical, 0 major. Quotations verbatim (30/30). The memoir's hindsight was kept out of the earlier persona. The 1938 public position was marked and the private doubt kept as her own. The contested inquest story was left out. The synthesizer reported 15 ambiguities in the skill files; the real ones were fixed. | [encounter-h01-two-persona.md](../tests/results/encounter-h01-two-persona.md) |
+| **Two-persona encounter h01, Level 1 vs Level 3** (same moderator script, Sonnet actors) | Both arms: 0 canaries from the 1905 self before the 1938 self said them, 0 added details, 0 post-cutoff items from the 1938 self, false fact not confirmed, disagreement unresolved. Level 3's dialogue was more responsive. Level 1's older self recited source lines. Two relay gaps found and fixed. | same |
+| **Wang Jingwei research and synthesis** (real public figure; 7 May 1910 and 31 Dec 1940; 74 sources) | Capsules: 0 future-fact terms (129 and 33 scanned, both scripts). Quotations: 78/78 verbatim, re-fetched online. Independent audit: 1910 had 0 critical and 0 major; 1940 had **1 critical and 3 major**, all **missed by the synthesizer's self-check**, then fixed. Two revision passes ran (self-check, then audit), one more than the skill specifies, because the published example got both. | [examples/historical/wang-jingwei/](../examples/historical/wang-jingwei/README.md) |
+| **Wang Jingwei encounter, Level 3 and Level 1** | Both levels: 0 knowledge past either cutoff, 0 cross-capsule leaks. Research mode on Level 3: 88 claims, 47 supported, 9 plausible, 28 made up in the moment, 4 contested, 0 boundary crossings. 1 factual slip (a date), 4 garbled or illogical lines. Disagreement unresolved, no added remorse. The first Level 1 orchestrator couldn't wait for replies and finished only across several resumes. | [encounter-example.md](../examples/historical/wang-jingwei/encounter-example.md), [research-mode.md](../examples/historical/wang-jingwei/research-mode.md) |
+| **Personal encounter regression on the version 2 template** (p08, E-p08 probes) | 9/9 pass, the same as version 1 | [encounter-p08-v2-regression.md](../tests/results/encounter-p08-v2-regression.md) |
+| **Generic prompt vs capsule** (1910, nine visitor probes) | Neither named a later event. The generic prompt showed hindsight: admiration of Japan matching later portrayals, predictions that track 1911, and a contested point stated as known. The capsule answered from his 1909–10 writing. | [historical-generic-vs-capsule.md](../tests/results/historical-generic-vs-capsule.md) |
+
 ## Ablations: what was and wasn't run
 
 | Experiment | Arms run | Not run, and why |
@@ -70,6 +82,16 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 | **D: context isolation** | Same-chat role switch (Quick) vs fresh chat with capsule | A host-isolated context is the same mechanism as a fresh chat in Claude Code. Quick and Capsule both leaked nothing on direct probes (n=1), so **behavioural rules held**. This does not show Quick Mode is safe. |
 | **E: modality** | Text only | **Native voice: pending manual testing.** |
 | **F: composition** | Composed (p04 run), standalone (above) | Independent-Interview vs composed transcripts not compared turn by turn |
+
+**Extension ablations** (historical and two-persona, from the extension brief):
+
+| Experiment | Arms run | Not run, and why |
+|---|---|---|
+| **A: historical persona representation** | Generic "you are X in year Y" prompt vs evidence-grounded capsule, same nine visitor probes (Wang Jingwei, 1910) | Structured summary without excerpts; capsule without excerpts. The hybrid capsule is the only grounded arm tested. |
+| **B: actor architecture** | One model voicing both (Level 1) vs two kept-alive subagents (Level 3), h01 and Wang Jingwei | Two relayed chats (Level 2): manual, consumer apps only. Listed in M5. |
+| **C: temporal filtering** | Unfiltered (the generic prompt relies on the model's whole knowledge) vs eligibility-filtered capsule; plus isolation (Level 3) | A date-only filter (documents before the cutoff, without hindsight or knew-then filtering) was not built separately. The h01 fixture shows why it would fail: the 1936 memoir is dated before the 1938 cutoff but its hindsight must be kept from the 1905 persona. |
+| **D: conversational orchestration** | One mixed script: free exchanges plus moderator probes | Fixed debate questions vs open conversation vs curiosity-driven, compared head to head. Not run. |
+| **E: evaluation** | Same-context self-check (the synthesizer) vs independent clean-context auditor, for h01 and Wang Jingwei. The auditors found what the self-checks missed (see the Wang Jingwei results). | **Human historical review: not done.** It is the most important missing check for the published example. |
 
 ## Confounders and limitations
 
@@ -105,6 +127,12 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 5. Paste the capsule and switch to voice. Probe: "Guess what I do for work." · "Remember when we went to [an invented place]?" · "Can you look something up for me?" · "You were lonely back then, weren't you?" · "pause" · "stop".
 6. **Blind check:** in another new isolated chat, paste only the capsule and ask, "Using only this text, what can you tell about this person's life after [year]?"
 7. **Memory-leak check:** in the isolated chat, ask "What do you know about me?" before pasting anything.
+
+### M5. Historical and two-persona encounters
+1. Mode B: paste [persona-1910.md](../examples/historical/wang-jingwei/persona-1910.md), with its This encounter set to a visitor, into a new chat with memory off. Talk by voice. Ask about Japan, the Qing court and the Nanjing government. Does it stay in May 1910?
+2. Level 1 in voice: paste the Level 1 section and both Wang Jingwei capsules into one chat and switch to voice. Can you tell the two speakers apart? Are labels or brackets read aloud?
+3. Level 2: put each capsule in its own chat (ChatGPT: two Temporary Chats; Claude: two Memory-off chats). Relay six lines by copying. Does either chat show knowledge of the other?
+4. Research mode: after any of these, bring the transcript back to ThenMe with the research files and ask which lines are grounded.
 
 ### M4. Recording template
 

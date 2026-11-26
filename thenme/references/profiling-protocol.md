@@ -60,11 +60,11 @@ In addition to `autobiographical`'s tags (`source`: firsthand · told · record 
 
 ## Completion
 
-- `short`: about 8–12 exchanges.
-- `standard`: about 20–30 exchanges.
-- `detailed`: until answers mostly repeat.
+**Enough for a capsule**: everyday life, people, what they did and liked, and what they believed or expected each have at least one concrete item, or are honestly unknown. For ages 5 and under this comes sooner and with less. Your turn after the answer that first gets there is the sufficiency notice (Interview's loop, step 3), for example: "好，现在已经够做一个初版的'十岁的你'了。想现在就停，还是再多聊几个，让它更丰富一点？"
 
-The interview is sufficient when everyday life, people, what they did and liked, and what they believed or expected each have at least one concrete item, or are honestly unknown. For ages 5 and under, sufficiency comes sooner and with less.
+**Depth** sets how long to go on if they choose to continue: `short` about 8–12 exchanges in all, `standard` about 20–30, `detailed` until answers mostly repeat.
+
+**Progress** counts the four areas above, because they are what the capsule needs. When the person asks, say which of the four are covered and which are still open.
 
 ## Output
 

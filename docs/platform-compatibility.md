@@ -85,6 +85,32 @@ Sources: [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills
 | **Voice** | Start in text, then switch to voice in the same chat | Interview by voice as for Interview. Encounter: paste the capsule in an isolated chat, then switch to voice. |
 | **Isolation for the encounter** | n/a | Claude: Incognito, or a chat with Memory off. ChatGPT: Temporary Chat (Unpersonalized), or a Project with project-only memory. See [handoff.md](../thenme/references/handoff.md). |
 
+## Two-persona encounters and multi-speaker voice (checked 2026-11-25)
+
+For the self-to-self extension ([two-persona-encounter.md](../thenme/references/two-persona-encounter.md)). Labels: **D** documented, **O** forum evidence only, **U** undocumented.
+
+| | ChatGPT | Claude apps | Claude Code | Codex | Gemini |
+|---|---|---|---|---|---|
+| **Level 1**: one model voices both, in one chat | D yes: an ordinary chat. Voice uses one voice. | D yes: an ordinary chat. One voice. | D yes, text only. Voice is dictation, with no spoken replies. | D yes | D yes in the app. Gems don't work in Live. |
+| **Level 2**: two chats, the user relays | D yes. Use two Temporary Chats or separate Projects: chats in one Project can reference each other. | D yes. Memory off per chat. Chats in one project share its memory. | D yes. Separate sessions can message each other (`SendMessage`), which can automate the relay. | D yes, separate threads | D yes. Memory is account-wide; turning it off per chat is U. |
+| **Level 3**: kept-alive agents | D no in chat. Group chats can't be created since 2026-07-09. GPTs retire 2026-12-11. | D no in chat. Sub-agents exist only in Cowork, coordinated by Claude, not user-addressable. | D yes: a subagent can be resumed with `SendMessage` and keeps its history. Subagents load the CLAUDE.md hierarchy unless `omitClaudeMd` is set. Agent teams are experimental. | D yes: `spawn_agent`, `send_input`, `resume_agent`. What subagents inherit from AGENTS.md is U. | App: announced only (U). Antigravity CLI: D yes. |
+| **Several speakers in one voice reply** | U. Live is built for one-on-one. A 2026-11-14 forum request for mid-session voice switching suggests it's absent (O). | U | D no (no spoken output) | U | U for Live |
+| **A different voice per persona** | U per chat or Project. The voice setting is global, and changing it mid-conversation starts a new call. | U. The setting is global. | D no | D global ("for future conversations") | D global ("applies to all Gemini Apps features") |
+
+What follows for the design:
+- **In voice, both personas share one voice.** Speakers are told apart by plain spoken cues, not bracket labels. Markup can be read aloud: OpenAI staff called ChatGPT Read Aloud speaking "open quote… close quote" expected behaviour (O). How Claude voice treats labels is U.
+- **Level 3 exists only in coding agents.** Consumer users get Level 1, or Level 2 by copying.
+- **Isolation can leak through projects and instruction files.** Never put two persona chats in one project. Start Level 3 actors where no personal instruction files apply.
+- **Relays can be paraphrased.** The Claude Agent SDK documents that the parent "may summarize" a subagent's report, so the protocol requires word-for-word relay.
+- **Also new:** the Gemini app now accepts uploaded skills (`SKILL.md`, a folder or a zip) for users 18 and over. Whether skills run in Gemini Live is U.
+
+Sources (all opened 2026-11-25):
+- ChatGPT: [Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice), [voice retirement](https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt), [group chats](https://help.openai.com/en/articles/12703475), [GPT mentions](https://help.openai.com/en/articles/8908924-what-is-the-mentions-feature-for-gpts), [GPT retirement](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq), [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt), [Memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt), [voice-switching request](https://community.openai.com/t/character-aware-voice-switching/1416417), [Read Aloud quotes](https://community.openai.com/t/tts-reads-quotation-marks-aloud-open-quote-close-quote-when-the-sentence-is-formatted-as-a-blockquote/1394874).
+- Claude apps: [voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode), [memory and projects](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context), [Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
+- Claude Code: [sub-agents](https://code.claude.com/docs/en/sub-agents), [agent teams](https://code.claude.com/docs/en/agent-teams), [cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging), [Agent SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [voice dictation](https://code.claude.com/docs/en/voice-dictation).
+- Codex: [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [config reference](https://learn.chatgpt.com/docs/config-file/config-reference), [slash commands](https://learn.chatgpt.com/docs/cli/slash-commands).
+- Gemini: [skills](https://support.google.com/gemini/answer/17094296), [voice](https://support.google.com/gemini/answer/15277943), [Live](https://support.google.com/gemini/answer/15274899), [memory](https://support.google.com/gemini/answer/16598469), [Antigravity subagents](https://antigravity.google/docs/subagents/), [Gemini CLI subagents](https://geminicli.com/docs/core/subagents/), [Gemini CLI transition](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+
 ## Pending manual verification
 
 These need a real account and, for voice, a real spoken session. [evaluation.md](evaluation.md#manual-consumer-tests) has the test script.
@@ -97,3 +123,5 @@ These need a real account and, for voice, a real spoken session. [evaluation.md]
 6. Both apps: can they produce a downloadable `.md` capsule, including in isolated modes?
 7. Both apps: does a fresh isolated chat show any sign of global memory? (Blind check: paste the capsule, then ask what it knows about the person's life after the target year.)
 8. Hermes: does `hermes skills install` drop `interview/protocols/`?
+9. Both apps, voice: in a Level 1 two-persona encounter, can a listener tell the speakers apart? Are labels or brackets read aloud?
+10. Level 2: do two Temporary Chats (ChatGPT), or two Memory-off chats (Claude), stay fully separate?

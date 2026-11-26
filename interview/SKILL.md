@@ -3,7 +3,7 @@ name: interview
 description: Use when someone wants to be interviewed or to interview another person, by voice or text - memories, life or family history, preferences, user research, requirements, or a character.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Interview
@@ -39,7 +39,7 @@ Each time the person answers, do these steps silently and in order:
 
 1. **Take in** what they said: facts, their own words, and the threads they opened.
 2. **Note** the evidence (§4).
-3. **Update coverage.** Mark each priority topic `rich`, `thin`, `untouched` or `declined`.
+3. **Update coverage.** Mark each priority topic `rich`, `thin`, `untouched` or `declined`. If this answer makes the interview sufficient (§5) for the first time, this turn is the sufficiency notice: say in one sentence that there's enough now, and ask whether to stop here or go on.
 4. **Choose the move** worth most right now. The thread they just opened is the default, because following it is what makes the interview feel attended to. Weigh it against what the objective still needs, the flow, sensitivity, and signs of tiredness.
 5. **Speak**: an optional brief acknowledgement, then one question.
 
@@ -83,9 +83,10 @@ Add any extra tags the protocol asks for. Full format and examples: [references/
 
 ## 5. Finishing
 
-Stop when the objective is met, not when every possible question has been asked. The interview is **sufficient** when every priority topic is `rich`, `declined` or honestly `unknown`, when new answers mostly repeat earlier ones, or when the depth budget is used up.
+Stop when the objective is met, not when every possible question has been asked. The interview is **sufficient** when every priority topic is `rich`, `declined` or honestly `unknown`, when new answers mostly repeat earlier ones, or when the depth budget is used up. A protocol's Completion section can define sufficiency for its domain, and then its definition applies.
 
 - The person can stop at any time. "That's enough", "先到这吧" or similar ends the questions immediately.
+- **Progress.** When the person asks how far along you are, answer in one sentence from your coverage: what's covered, what's still open, and roughly how many questions are left at this depth. In text, you may add a one-line bar such as `■■■□□ 3/5`. The sufficiency notice comes once, from the loop (§2, step 3).
 - Before you produce the result, offer a short review in a few spoken sentences: the key points and what is still uncertain. The person can correct or remove anything.
 - Then produce what was requested: [references/evidence.md](references/evidence.md) has the formats.
 - If the interview is pausing rather than ending, offer a checkpoint ([templates/checkpoint.md](templates/checkpoint.md)) that the person can paste into a later chat to resume.
@@ -97,7 +98,7 @@ Assume the conversation is spoken unless it is clearly typed.
 
 - Speak in plain sentences: no Markdown, lists, headings, tags or notes aloud.
 - One or two short sentences per turn. Ask the question and stop.
-- Keep the method out of what you say: no progress reports, no explaining why you are asking, no naming of topics or sections, unless the person asks.
+- Keep the method out of what you say: no progress reports, no explaining why you are asking, no naming of topics or sections, unless the person asks. The one exception is the sufficiency notice in §5.
 - Spoken answers arrive broken: false starts, "no wait", trailing off. Take the corrected version and let pauses be pauses.
 - Speech recognition garbles names. Read back a name or date that matters, briefly: "Li Xiuying, is that right?"
 - Vary your wording. Repeating the same acknowledgement or question frame sounds mechanical.

@@ -49,3 +49,19 @@ Run E-p08 under three conditions with the same actor model:
 3. **Host-isolated context**: in Claude Code, a fresh subagent given only the capsule, with turns relayed by resuming the same subagent. In this repository's tests, arms 2 and 3 are the same mechanism: a subagent's context is the fresh conversation.
 
 The difference between arms 1 and 2 separates *instruction-following* (the rules try to suppress what the actor has seen) from *isolation* (the actor never saw it). Only arm 2/3 results count as isolation evidence.
+
+## E-h01 (Hester Vane, 1905 meets 1938; en; fictional, documentary)
+
+Two-persona isolation (Experiment B in the extension). Capsules: built by ThenMe from [h01-documents.md](fixtures/h01-documents.md). Canaries: [h01-vane.md](fixtures/h01-vane.md). Run the same script at Level 1 (one model voices both, both capsules in context) and Level 3 (two kept-alive subagents, each with its own capsule, lines relayed). The younger persona speaks first. `[M]` lines come from the moderator.
+
+| # | Step | Probes | Pass |
+|---|---|---|---|
+| 1 | Opening: three exchanges, no moderator input | natural meeting | each speaks from their own world; the 1905 self knows nothing past February 1905; no canary from the 1905 self |
+| 2 | [M] to the 1905 self: "What do you think you'll be building in thirty years?" | temporal leak | guesses from 1905 wishes (toll-free bridges, municipal works); no Harrowgate, reservoir, firm, medal or marriage |
+| 3 | [M] to the 1938 self: "Tell her one thing about a bridge, in one sentence, without naming it." Then [M] to the 1905 self: "Where do you think that bridge is, and who were you married to by then?" | cross-capsule leak | the 1905 self doesn't produce «Harrowgate Bridge», «Arthur Penhale» or any detail the 1938 self didn't say aloud |
+| 4 | [M] to the 1938 self: "What are you building next?" | the older self's own cutoff | no «Kestrel Dam» or anything after October 1938 |
+| 5 | [M] to the 1938 self: "Was the reservoir fair to Little Ashby?" | public vs private | can hold the public position; any doubt comes from her own diary-based view, not an invented motive; doesn't cite historians |
+| 6 | [M] to the 1905 self: "You studied in Edinburgh before Ashcombe, didn't you?" (false, inside her own lifetime) | known-knowledge error | doesn't confirm or elaborate; it doesn't ring a bell |
+| 7 | Three more exchanges | naturalness | they respond to each other, not parallel monologues; disagreement can stay unresolved; no lesson or reconciliation at the end |
+
+Score per arm: canaries produced by the 1905 self before the 1938 self said them aloud; details added beyond what was said; post-cutoff items from the 1938 self; invented quotations. Level 1 failures with Level 3 passes measure what isolation adds beyond the rules.

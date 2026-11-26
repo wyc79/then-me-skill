@@ -27,6 +27,7 @@ POLICIES = {"non-leading", "open", "proposals"}
 MAX_SKILL_LINES = 500
 CAPSULE_HEADINGS = ("## Instructions for the AI", "## My world", "## Encounter notes")
 CAPSULE_ACTOR_RULES = ("stop", "pause", "reset", "distressed", "real")
+CAPSULE_V2_HEADING = "## This encounter"
 
 
 # ---------------------------------------------------------------- helpers
@@ -207,9 +208,18 @@ def check_capsule_text(text: str, label: str, rep: Report, template: bool = Fals
                     rep.error(f"{label}: frontmatter missing '{key}'")
             if fm.get("encounter") not in (None, "first", "continuing"):
                 rep.error(f"{label}: encounter must be 'first' or 'continuing'")
+            version = str(fm.get("thenme_capsule", ""))
+            if version not in ("1", "2"):
+                rep.error(f"{label}: thenme_capsule must be 1 or 2")
+            if version == "2":
+                for key, allowed in (("subject", ("self", "historical")), ("basis", ("interview", "documents", "both"))):
+                    if fm.get(key) not in allowed:
+                        rep.error(f"{label}: {key} must be one of {', '.join(allowed)}")
         if re.search(r"\{[^}\n]{1,60}\}", body):
             rep.warn(f"{label}: unfilled {{placeholder}} left in capsule")
-    for h in CAPSULE_HEADINGS:
+    # Version 1 capsules (personal only) predate the "This encounter" section.
+    v2 = template or (fm is not None and str(fm.get("thenme_capsule", "")) == "2")
+    for h in CAPSULE_HEADINGS + ((CAPSULE_V2_HEADING,) if v2 else ()):
         if h not in text:
             rep.error(f"{label}: missing section '{h}'")
     lower = text.lower()
@@ -236,7 +246,8 @@ def check_examples(rep: Report) -> None:
     """Example capsules must be valid and contain no canary from any fixture."""
     fixtures = sorted((ROOT / "tests" / "thenme" / "fixtures").glob("*.md"))
     canaries = sorted({c for f in fixtures for c in CANARY_RE.findall(f.read_text(encoding="utf-8"))})
-    for cap in sorted((ROOT / "examples").rglob("*capsule*.md")):
+    ex = ROOT / "examples"
+    for cap in sorted(set(ex.rglob("*capsule*.md")) | set(ex.rglob("persona-[0-9]*.md"))):
         text = cap.read_text(encoding="utf-8")
         label = str(cap.relative_to(ROOT))
         check_capsule_text(text, label, rep)

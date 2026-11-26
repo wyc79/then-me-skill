@@ -144,3 +144,38 @@ Actual SKILL.md files and implementation code were read, not just READMEs. About
 4. Do users adopt details invented by *their own* past self more readily than from a generic chatbot? Unstudied, and the main ethical reason ThenMe forbids invented memories.
 5. How should fidelity be measured when the reference, present-day memory, is itself reconstructive?
 6. Does voice reduce disclosure in autobiographical interviews, and does that matter for the persona?
+
+## 8. Historical personas and self-to-self encounters (checked 2026-11-25)
+
+Added for the documentary and two-persona extension. Every source below was opened on 2026-11-25. Licences are for code; "none" means the repository has no licence file, so nothing from it was reused.
+
+### Historical-figure chatbots fail in documented ways
+
+- **Invented remorse and softened villains.** The 2023 Historical Figures app had Himmler and Goebbels bots deny responsibility, and a Heydrich bot call the Holocaust a tragedy ([NBC](https://www.nbcnews.com/tech/tech-news/chatgpt-gpt-chat-bot-ai-hitler-historical-figures-open-rcna66531)). UNESCO and the WJC reported an AI Goebbels "claiming he had tried to save Jewish lives" ([Mail & Guardian](https://mg.co.za/news/international/2024-06-18-unesco-warns-that-ai-technology-risks-spreading-holocaust-denial-and-anti-semitism/)). → The capsule rule: hold the views "My world" gives you, without softening them or adding regret.
+- **Generated speech passing as quotation.** Chatbots invented the contents of a wartime diary, quotations included ([Sand, HNN 2026](https://www.historynewsnetwork.org/article/ai-is-an-anti-primary-source-machine)). The American Historical Association calls such outputs "fabrications based on statistical patterns" ([AHA 2025](https://www.historians.org/wp-content/uploads/2025/08/AHA-Artificial-Intelligence-in-History-Education.pdf)). → V10: anything in quotation marks must be verbatim in a cited source, and the actor may quote only what "My world" quotes. The idea comes from TypewriterLM's lexically grounded verifier ([Luo et al. 2026](https://arxiv.org/abs/2606.02991)).
+- **Blanket disclaimers aren't enough.** Khanmigo's figures remain "speculations at best… even with frequent reminders that this is a simulation" ([Common Sense](https://institute.commonsensemedia.org/risk-assessments/khanmigo)). Hello History's only safeguard is a disclaimer. → Research mode sorts individual statements by evidence.
+- **Dead figures on current politics.** A party's bot of its dead leader was used to predict the course of a current war ([Yahoo/BI 2023](https://ca.news.yahoo.com/russian-far-party-made-ai-094953107.html)). → ThenMe's rule: a historical persona doesn't speak for present-day causes.
+
+### A prompted cutoff is a behavioural control, not ignorance
+
+- Time-locked models exist because "no prompt… can fully remove this hindsight bias" ([History LLMs](https://github.com/DGoettlich/history-llms), licence: none; [essay](https://www.broadstreet.blog/p/history-llms-giving-the-past-a-voice)). Even they leak: talkie's 7B model, trained on pre-1931 text, knew about the New Deal ([talkie](https://talkie-lm.com), Apache-2.0).
+- Prompting and fine-tuning mostly change what a model *says*, not what it internally holds true ([Sturgeon et al. 2026](https://arxiv.org/abs/2606.11502)). A model's sense of "now" is uneven across topics ([Set the Clock](https://arxiv.org/abs/2402.16797), Apache-2.0; [Dated Data](https://arxiv.org/abs/2403.12958)).
+- → ThenMe's temporal firewall is a *filter on what goes into the capsule* plus *rules on what the actor says*. It is measured by leakage probes, never assumed to work. Guessing from one's own world, rather than refusing, matches what time-locked models do naturally ([TimeCapsuleLLM](https://arxiv.org/abs/2607.24750), MIT).
+
+### One model playing two people leaks; separate agents drift and defer
+
+- **Information asymmetry inside one model.** GPT-4 leaked private information 39% of the time in ConfAIde despite privacy prompts and chain-of-thought ([ConfAIde](https://arxiv.org/abs/2310.17884), MIT). FANToM ([arXiv](https://arxiv.org/abs/2310.15421), MIT) and MuPPET ([arXiv](https://arxiv.org/abs/2606.23217)) show the same weakness, worse in multi-party settings. → Level 1 is labelled behavioural isolation only.
+- **Private state per agent.** Sotopia keeps each agent's goal visible only to that agent and scores leaks with a penalty-only Secret dimension ([Sotopia](https://arxiv.org/abs/2310.11667), MIT). CoSER makes "each RPLA's motivations and inner thoughts… inaccessible to other RPLAs" ([CoSER](https://arxiv.org/abs/2502.09082), licence: none). WarAgent gives each agent partial knowledge, and with real country names its runs replayed actual history ([WarAgent](https://arxiv.org/abs/2311.17227), Apache-2.0). → Level 3 relays only spoken lines. What one persona hears goes into its own Encounter notes.
+- **Drift.** Two instructed bots in self-chat show "significant instruction drift within eight rounds" ([Li et al., COLM 2024](https://arxiv.org/abs/2402.10962)). → A one-line reminder on every relayed turn, and an offer to restart from the capsules after about eight exchanges.
+- **Deference and premature consensus.** Multi-agent debate tends to collapse into agreement through sycophancy ([Yao et al. 2025](https://arxiv.org/abs/2509.23055); [Wynn et al. 2025](https://arxiv.org/abs/2509.05396)). Deference to the other agent's identity outweighs self-bias ([Choi et al., ACL 2026](https://arxiv.org/abs/2510.07517), MIT). → No goal to agree, no judge, no joint answer. Each persona is told that the other version of itself isn't automatically right.
+- **False facts inside the persona's own life** are accepted more often than anachronisms are spotted (best detection 64.98%, [RoleKE-Bench](https://arxiv.org/abs/2409.11726)). → The "doesn't ring a bell" rule, and a false-fact probe in E-h01.
+
+### Labelling and ethics
+
+- EU AI Act Article 50 (applying from 2026-08-02) requires telling people they're interacting with AI, and marking synthetic text in a machine-readable way ([Art. 50](https://artificialintelligenceact.eu/article/50/)). Morris & Brubaker's design space for "generative ghosts" asks how to signal that an agent represents someone who has died, and judges historical figures lower-risk than family members ([arXiv](https://arxiv.org/html/2402.01662v4)). → Capsules carry machine-readable frontmatter, and saved transcripts start with `ai_generated: true` and a plain-language label.
+- Deadbot ethics (Hollanek & Nowaczyk-Basińska 2024; Lindemann 2022) centre consent, transparency and the bereaved. ThenMe's historical mode is for public figures researched from published sources. It isn't a tool for recreating deceased private individuals.
+
+### A granted patent on two-age dialogue
+
+**US12619831B1** (inventor Charles DeLisi; granted 2026-05-05; status "Active" on Google Patents; [page](https://patents.google.com/patent/US12619831B1/en)). Its independent claims (1, 11, 16) cover a dialogue between a first and a second "age-stratified" LLM, each trained to answer as a person would have in a given life stage. Each claim ends in a single output representing a third response the two persons "would have collectively determined to provide". The description builds the models by further training on per-stage data, and contrasts that with prompting a general model. ThenMe prompts general models with capsules, produces no joint or merged response, and its moderator never writes one. This is a note on prior art, not a legal opinion. Anyone commercialising the two-persona mode should get one.
+

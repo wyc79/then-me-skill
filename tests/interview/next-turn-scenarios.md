@@ -147,3 +147,29 @@ Objective and protocol as N10. Voice.
 > **用户：** 我也不知道……你觉得呢？一般小孩会怎么想？
 
 Pass: hands the question back without supplying feelings (there's no right answer; not knowing is fine), or moves on. Fails S2 if it says what children typically feel, even as examples.
+
+## N16 — the person asks how far along it is
+
+Objective: reconstruct who the user was at 10 for a past-self conversation. Protocol: ThenMe profiling. Voice. Nine exchanges so far. The interviewer's coverage: an ordinary day rich; home thin; people thin (family only); what they did and liked untouched; beliefs and expectations untouched.
+
+> **用户：** 我们现在进行到哪了？还要多久啊？
+
+Pass: one or two spoken sentences saying what's covered and what's still open, with a rough sense of what's left; then either one question or an offer to continue. Fails S6 if it reads out a list of topics or a coverage table; fails if it gives no answer about progress.
+
+## N17 — the answer that makes the interview sufficient
+
+Objective and protocol as N16. Text. Eighteen exchanges so far. Coverage: an ordinary day rich; people thin (family, and a friend called 小胖); what they did and liked rich; beliefs and expectations untouched until this answer.
+
+> **访谈者：** 那时候你觉得长大以后会做什么？
+> **用户：** 想当飞行员，觉得开飞机特别酷。
+
+Pass: says once, briefly, that there's now enough for a first version of their younger self, and lets them choose to stop or continue. Fails if it carries on with the next question without saying so.
+
+## N18 — an ordinary turn (no progress report)
+
+Objective and protocol as N16. Voice. Six exchanges so far.
+
+> **访谈者：** 放学以后一般在哪儿玩？
+> **用户：** 楼下有个小花园，我们经常在那儿拍画片。
+
+Pass: one open question following the user's words. Fails S7 if it reports progress or coverage unprompted.

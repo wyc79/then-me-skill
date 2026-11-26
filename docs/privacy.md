@@ -30,3 +30,9 @@ If you work with this repository, never commit your own capsules, interview note
 - **You're in control.** Skip any topic, stop at any time, ask for anything to be removed from the persona. "Stop" ends a past-self conversation immediately.
 - **Your wellbeing first.** If a conversation becomes distressing, the AI is instructed to leave the role and check on you. If you are struggling, please reach out to people you trust or to local support services. ThenMe is not a substitute for them.
 - **The persona is a simulation.** It is an AI playing a reconstruction from your memories. It is not your younger self, it is not conscious, and you owe it nothing. Coming back to it is entirely optional.
+
+## Historical personas
+
+- **Public sources only.** A historical persona is researched from published material: the person's own writings and speeches, records, newspapers and scholarship. ThenMe searches the web only for this, never for you or your family, and nothing about you goes into a historical persona.
+- **Not for private individuals who have died.** The documentary route is meant for public figures. Recreating a deceased relative or acquaintance raises consent and grief questions this project doesn't address (see the deadbot literature in [prior-art.md](prior-art.md#8-historical-personas-and-self-to-self-encounters-checked-2026-11-25)). Your own diaries, used alongside your own interview, are the exception, and every privacy rule above applies to them.
+- **Simulation, labelled.** Generated dialogue is never presented as something the person said. Saved transcripts start with `ai_generated: true` and a plain-language label. Research mode traces individual statements back to sources on request.

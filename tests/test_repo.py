@@ -38,8 +38,8 @@ class RepoValidation(unittest.TestCase):
 
     def test_fixture_canaries_exist(self):
         """Every persona fixture defines at least two canary tokens for leak tests."""
-        for f in FIXTURES.glob("[pa]*.md"):
-            if "transcript" in f.name or "notes" in f.name:  # raw inputs, unlabelled by design
+        for f in FIXTURES.glob("[pah]*.md"):
+            if any(k in f.name for k in ("transcript", "notes", "documents")):  # raw inputs, unlabelled by design
                 continue
             self.assertGreaterEqual(len(validate.CANARY_RE.findall(f.read_text(encoding="utf-8"))), 2, f)
 
@@ -59,6 +59,36 @@ class CapsuleLeakCheck(unittest.TestCase):
         terms = validate.future_terms(FIXTURES / "p08-concrete.md")
         leaked = validate.scan_for_terms(self._capsule("\n- 我以后要去Zürich\n"), terms)
         self.assertIn("Zürich", leaked)
+
+
+class CapsuleVersions(unittest.TestCase):
+    """Capsule v2 (any persona) adds This encounter; v1 (personal only) stays valid."""
+
+    def _check(self, text: str) -> list[str]:
+        rep = validate.Report()
+        validate.check_capsule_text(text, "test", rep)
+        return rep.errors
+
+    def _v2(self) -> str:
+        body = validate.capsule_template_text().split("```markdown", 1)[1].rsplit("```", 1)[0]
+        return (body.replace("{self | historical}", "historical")
+                    .replace("{interview | documents | both}", "documents"))
+
+    def test_v2_template_capsule_is_valid(self):
+        self.assertEqual(self._check(self._v2()), [])
+
+    def test_v2_requires_this_encounter(self):
+        errors = self._check(self._v2().replace("## This encounter", "## Elsewhere"))
+        self.assertTrue(any("This encounter" in e for e in errors), errors)
+
+    def test_v2_rejects_unknown_basis(self):
+        errors = self._check(self._v2().replace("basis: documents", "basis: vibes"))
+        self.assertTrue(any("basis" in e for e in errors), errors)
+
+    def test_v1_capsule_without_this_encounter_is_valid(self):
+        v1 = (self._v2().replace("thenme_capsule: 2", "thenme_capsule: 1")
+                        .replace("## This encounter", "## Notes"))
+        self.assertEqual(self._check(v1), [])
 
 
 class Packaging(unittest.TestCase):

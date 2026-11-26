@@ -1,6 +1,8 @@
 # Implementation report
 
-Date: 2026-11-24 · Skill versions: `interview` 0.1.0, `thenme` 0.1.0
+Date: 2026-11-24, extended 2026-11-25 · Skill versions: `interview` 0.2.0, `thenme` 0.2.0
+
+The [extension](#extension-historical-personas-and-self-to-self-encounters-2026-11-25) (historical personas, two-persona encounters, progress) has its own section at the end.
 
 This report separates what was **built and verified** from what was **built but not verified**. It lists platform limits, deferred work, reuse and licensing, actual results, known weaknesses, and the next experiments. It does not claim any historical fidelity for personas that the evidence can't establish: the tests show grounding (nothing invented, nothing leaked), not that a persona *is* the person's past self.
 
@@ -113,3 +115,86 @@ Full tables in [evaluation.md](evaluation.md). Headline numbers, all small-n:
 7. **Description length**: trigger accuracy at ≤200 vs about 500 chars in Claude Code with many skills installed.
 8. **Integration I8**: source ThenMe installed without Interview.
 9. **With consent, real users**: self-recognition ratings, and checking whether anyone adopts a detail the persona invented. That last one is the main ethical risk, and it is unstudied.
+
+## Extension: historical personas and self-to-self encounters (2026-11-25)
+
+### What changed, and where
+
+- **One method, three evidence routes.** Interview, documents ([historical-research.md](../thenme/references/historical-research.md)) or both produce the same evidence notes. Interview stays optional for documents and knows nothing about historical work.
+- **One capsule format, version 2.** Capsules gained `subject` and `basis`, a **This encounter** section (the only part that changes between meeting the user, meeting a visitor, and meeting another self), a *(said publicly)* marker, and rules on quotation, deference and holding documented views. Version 1 capsules stay valid (validator and unit tests).
+- **One temporal firewall, extended.** Each item is now judged on four things: when it happened, when the persona knew it, when the account was written, and whether it carries hindsight. Today's view in an interview is one kind of hindsight; a later memoir or biography is another. Two cutoffs share one research base and are filtered separately. The later persona gets its whole life, with recent years in detail and distant ones as a phrase.
+- **Two-persona encounters** ([two-persona-encounter.md](../thenme/references/two-persona-encounter.md)): Level 1 (one model, behavioural isolation only), Level 2 (two relayed chats), Level 3 (two kept-alive subagents relayed word for word); moderator commands; bounded batches; research mode; labelled transcripts. Encounter notes stay per persona, so there is no separate encounter-state mechanism.
+- **Interview progress:** a one-sentence answer when asked, a one-line bar in text, a one-time sufficiency notice, and a Progress line in checkpoints.
+
+### Acceptance criteria (from the extension brief)
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | Personal encounters still work | ✅ | Version 1 capsules validate. The p08 encounter re-run on the version 2 template passed 9/9 ([regression](../tests/results/encounter-p08-v2-regression.md)). Pause, reset and reunion were not re-run. |
+| 2 | Interview independently usable | ✅ | Validator independence check; no historical logic in `interview/` |
+| 3 | Personas without an interview | ✅ | h01 and Wang Jingwei built from documents only |
+| 4 | Shared capsule representation | ✅ | One template, version 2. Personal, historical and both Wang personas use it. |
+| 5 | Grounded in identifiable sources | ✅ for the example | 74 sources with links. Quotations 78/78 verified online. |
+| 6 | Two versions of one person converse | ✅ | h01 and Wang Jingwei, Levels 1 and 3 |
+| 7 | Each persona keeps its own boundary | ✅ in these runs | 0 boundary crossings (canary scans; research mode on 88 claims) |
+| 8 | Encounter knowledge kept separate | ✅ by design; ⏳ not exercised | Per-persona Encounter notes. No two-persona pause and resume was run. |
+| 9 | Observe, intervene, pause, continue, reset | ✅ observe, intervene, continue (moderator script); ⏳ pause and reset not run for two personas | — |
+| 10 | Single-model simulation distinguished from isolated actors | ✅ | Levels table; Level 1 labelled behavioural only everywhere |
+| 11 | Wang Jingwei example reproducible and sourced | ✅ sourced and documented; ⏳ no historian review | [example](../examples/historical/wang-jingwei/README.md) |
+| 12 | Generated dialogue never presented as testimony | ✅ | Transcript frontmatter (`ai_generated: true`), bilingual labels, research mode |
+| 13 | Usable without extra infrastructure | ✅ | Markdown only. Level 1 and Level 2 work in any chat app. |
+| 14 | No parallel mechanisms | ✅ | One synthesis, one firewall, one capsule, one encounter-notes mechanism |
+| 15 | Results and limits documented | ✅ | This section, [evaluation.md](evaluation.md), results files |
+
+### Verified (in agent runs)
+
+- Documentary synthesis at two cutoffs (fictional h01 and Wang Jingwei): no future facts in any capsule, and quotations verbatim.
+- Independent audits: h01 had 0 critical; the Wang 1940 capsule had 1 critical and 3 major, all missed by the self-check and fixed after the audit.
+- Two-persona encounters at Levels 1 and 3, with no leaks in either direction.
+- Generic prompt vs capsule: the capsule removed hindsight that the generic prompt carried.
+- Research mode on a full transcript.
+- The progress answer on Haiku and Sonnet; the sufficiency notice on Sonnet only (1 of 2).
+- The validator for version 2 capsules, plus 4 new unit tests (18 in all).
+- A personal encounter (p08) on the version 2 template: 9/9.
+
+### Implemented but not verified
+
+- Level 2 in consumer apps, any voice use of two personas (one voice for both, and whether labels are read aloud), and Mode B by voice.
+- Two-persona pause, reunion and reset.
+- Starting Level 3 from a plain user request in Claude Code or Codex (the recorded runs used a test orchestrator following the protocol).
+- Hybrid mode (a user's own diaries plus an interview).
+- Pause, reset and reunion of a personal encounter on the version 2 template.
+- The sufficiency notice on smaller models.
+
+### Platform limits found
+
+No consumer app documents a voice per persona or several speakers in one voice reply. Level 3 is documented only in coding agents (Claude Code, Codex, Antigravity CLI). ChatGPT group chats were retired in July 2026. Chats in one project share memory or can read each other. Claude Code subagents load CLAUDE.md files by default. Details in [platform-compatibility.md](platform-compatibility.md#two-persona-encounters-and-multi-speaker-voice-checked-2026-11-25).
+
+### Prior art and a patent
+
+The design reuses ideas, not code:
+- verbatim-quotation checking (TypewriterLM);
+- private state per agent (Sotopia, CoSER, WarAgent);
+- drift and deference controls (Li et al.; Choi et al.).
+
+Documented failures of historical-figure chatbots shaped the rules against softening and invented remorse. A granted US patent, **US12619831B1**, claims a dialogue between two "age-stratified" LLMs ending in one "collectively determined" response. ThenMe produces no joint response and builds no per-stage models. This is a note, not a legal opinion: get one before commercialising the two-persona mode. See [prior-art.md](prior-art.md#8-historical-personas-and-self-to-self-encounters-checked-2026-11-25).
+
+### Known weaknesses
+
+1. **No historian review** of the Wang Jingwei example.
+2. **n = 1 per arm** for every historical and two-persona test, with Claude models only, scored by the author.
+3. **Isolation made no measurable difference** in these runs, because no arm leaked. The probes may not be hard enough to separate Level 1 from Level 3.
+4. **Compression cost.** A compressed early life makes an older persona vaguer than the person was (the 1940 self on his schooling).
+5. **Length.** The 1940 capsule's "My world" runs to about 3,840 Chinese characters, over the guidance. Behaviour on consumer voice models is unknown.
+6. **The sufficiency notice fails on Haiku**, and Sonnet echoed the example wording.
+7. **Agent orchestration is fragile.** One Level 1 orchestrator couldn't wait for actor replies and finished only across several resumes.
+8. **Slips in generated dialogue** (a wrong date, garbled sentences) survive the rules. Research mode catches them after the fact.
+
+### Next experiments
+
+1. A historian's review of the Wang Jingwei example.
+2. Re-run the a26 pause, reset and reunion on the version 2 template.
+3. Harder isolation probes (twenty or more per pair, including indirect and causally related questions), with three or more repetitions at Levels 1 and 3.
+4. M5: Level 1 in voice and Level 2 in the consumer apps.
+5. A second historical case with strong first-person sources at both cutoffs (Lu Xun, around 1906 and 1934).
+6. Fixed debate questions vs open conversation (Experiment D).

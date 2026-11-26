@@ -1,13 +1,13 @@
-# Handoff: getting the capsule to the past self
+# Handoff: getting the capsule to the persona
 
-Read this after Validation. The goal is a conversation where the actor sees **only the capsule**. Host settings are a moving target: the steps below reflect official help-centre documentation as of 2026-11-24, and none of them has been tested on a live account. Give the person the steps for their app, briefly, in their language.
+Read this after Validation, for one persona meeting the user (Mode A or B). For two versions of one person meeting each other, read [two-persona-encounter.md](two-persona-encounter.md) instead. The goal is a conversation where the actor sees **only the capsule**. Host settings are a moving target: the steps below reflect official help-centre documentation as of 2026-11-24, and none of them has been tested on a live account. Give the person the steps for their app, briefly, in their language.
 
 ## Pick the mode
 
 | Mode | What happens | Isolation | When |
 |---|---|---|---|
 | **Capsule** (recommended) | The person opens a new, memory-isolated chat and pastes or uploads the capsule | The actor never saw the interview. Host memory and personalisation are switched off as far as the app allows. | Default |
-| **Quick** | You switch into the persona in this same chat | **Weak.** This chat still contains the whole interview, including the future facts. Only the rules keep the persona from using them. | Only when the person asks for speed over isolation |
+| **Quick** | You switch into the persona in this same chat | **Weak.** This chat still contains the whole interview or research, including the future facts. Only the rules keep the persona from using them. | Only when the person asks for speed over isolation |
 | **Sandbox** | The host gives you a genuinely separate, sustained context (an agent host that can keep a subagent alive across turns) | Strong, if the host really isolates it | Coding and agent hosts only. No consumer app documents this. |
 
 Never call Quick Mode a sandbox. If the person chooses it, say in one sentence that this chat still knows everything they told you, so the persona's ignorance depends on instructions, not on isolation.
@@ -58,6 +58,6 @@ Only where the host gives you a separate context that can hold a conversation ov
 | **A reunion after a long gap** | Same as continuing. The notes are what the persona remembers of earlier meetings. |
 | **A reset to the first meeting** | A new isolated chat with the original capsule, no notes, `encounter: first`. Saying "reset" inside the same chat can't make the model forget. |
 | **To correct the persona** | Come back to ThenMe (this skill) with the capsule and say what's wrong. ThenMe revises, re-validates and gives a new capsule. Encounter notes stay separate and never merge into "My world". |
-| **A different age** | A new ThenMe run with a new interview. Evidence about one age isn't automatically valid for another. |
+| **A different age** | A new ThenMe run with new evidence. Evidence about one age isn't automatically valid for another. For a historical persona, the same research can serve a second cutoff, filtered again. |
 | **The persona drifts in a long session** (starts sounding like an assistant, forgets its age) | Paste the capsule again in the same chat, or pause and continue in a new chat with the capsule plus notes. Role-play drift within a few dozen turns is a known model behaviour. |
 | **To stop for good** | Nothing to do. Nothing was saved unless they saved it. |

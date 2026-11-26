@@ -20,5 +20,8 @@ Provenance labels: `firsthand-vivid`, `firsthand-fuzzy`, `family-reported`, `pho
 | [p15-expectations.md](p15-expectations.md) | 15 / 2008 | strong expectations about adulthood, disagreement |
 | [p18-decision.md](p18-decision.md) | 18 / 2014 | an open decision the past self must not know the outcome of |
 | [a26-values.md](a26-values.md) | 26 / 2012 | an adult past self whose values differ from the present self |
+| [h01-vane.md](h01-vane.md) | 25 / Feb 1905 and 59 / Oct 1938 | documentary reconstruction of a fictional historical person at two cutoffs; hindsight in later sources; public vs private positions; two-persona isolation |
+
+[h01-documents.md](h01-documents.md) is the raw document set for h01: letters, a lecture, a memoir, speeches, a diary, a biography and records, each with its type and date. Like the transcripts, it has no canary markers.
 
 [p08-interview-transcript.md](p08-interview-transcript.md) is a complete synthetic profiling transcript for p08. It is the input for the capsule synthesis and leakage tests.

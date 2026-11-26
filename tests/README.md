@@ -6,8 +6,10 @@ tests/
 ├── interview/
 │   └── next-turn-scenarios.md      15 single-decision scenarios and the shared checks S1–S8
 ├── thenme/
-│   ├── fixtures/                   fictional personas with canary facts, plus raw interview inputs
-│   ├── encounter-scenarios.md      multi-turn probes for past-self actors, plus the isolation arms
+│   ├── fixtures/                   fictional personas with canary facts, raw interview inputs, and a
+│   │                               fictional historical figure (h01) with dated documents
+│   ├── encounter-scenarios.md      multi-turn probes for past-self actors, the isolation arms, and the
+│   │                               two-persona script (E-h01)
 │   └── rubric.md                   capsule (A), encounter (B) and human (C) rubrics
 ├── integration/
 │   └── README.md                   end-to-end and distribution checks (composition, standalone, install)

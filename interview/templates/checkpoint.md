@@ -15,6 +15,7 @@ To resume: paste this into a chat where the Interview skill is available (or tog
 - **Depth:** standard
 - **Speaker:** the user
 - **Language:** …
+- **Progress:** {covered} of {priority topics} priority topics covered; sufficient: yes | no
 
 ## Coverage
 - <priority topic>: rich | thin | untouched | declined | unknown

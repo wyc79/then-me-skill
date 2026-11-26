@@ -2,12 +2,12 @@
 
 Two AI agent skills in one repository:
 
-- **ThenMe** (`thenme/`): meet a version of yourself from the past. It interviews you about who you were at a chosen age, builds a careful, evidence-grounded reconstruction of that younger you, and lets the two of you talk, ideally by voice.
+- **ThenMe** (`thenme/`): meet a version of yourself from the past. It interviews you about who you were at a chosen age, builds a careful, evidence-grounded reconstruction of that younger you, and lets the two of you talk, ideally by voice. It can also reconstruct a **historical figure** as of a given year from documents, and let **two versions of one person** meet, such as someone in 1910 and the same person in 1940.
 - **Interview** (`interview/`): a reusable interviewer that asks one good question at a time and follows what you actually say. Use it on its own for life stories, interviewing a parent, user research, project requirements, or anything else you'd figure out by being asked good questions.
 
 ThenMe uses Interview for its interview. Interview works on its own and knows nothing about ThenMe.
 
-> The past self is a **reconstruction from your own memories**, not your actual younger mind. ThenMe aims for a believable, *limited* perspective: a person with their own small world, interests and worries, who happens to meet their future self. It doesn't try to make you emotional, and it isn't therapy.
+> The past self is a **reconstruction from your own memories** (or, for a historical figure, from documents), not your actual younger mind, and nothing it says is testimony. ThenMe aims for a believable, *limited* perspective: a person with their own small world, interests and worries, who happens to meet their future self. It doesn't try to make you emotional, and it isn't therapy.
 
 ## How ThenMe works
 
@@ -19,7 +19,19 @@ ThenMe uses Interview for its interview. Interview works on its own and knows no
 2. **ThenMe writes a Persona Capsule.** It sorts what you said: what your younger self actually knew back then goes in. Everything that happened later, your adult interpretations ("I now realise I was lonely"), and anything you asked to leave out stay out. You get a short review to correct, then one Markdown capsule.
 3. **You meet your past self in a fresh chat.** You paste the capsule into a new conversation with memory turned off, so the past self knows only what's in the capsule, and switch to voice. It asks its own questions ("那你现在还要写作业吗？"), reacts, disagrees and gets distracted, and it doesn't know how your life turned out unless you tell it. Say **"stop"** to end, **"pause"** to get notes for next time.
 
-Your younger self might care more about whether the plane has games than about why you moved abroad. That's intended.
+Your younger self might care more about whether the plane has games than about why you moved abroad. That's intended. You can ask **"how far along are we?"** at any point in the interview, and ThenMe says when there's enough for a first version.
+
+### Historical figures and two selves
+
+The same method works from documents. ThenMe researches the person's own writings, speeches and records, plus historians' work for context. It sets a cutoff and builds a capsule with only what they could know by then. Public statements are marked as public positions, and quotations must match a source word for word. You can talk with that persona yourself, or build two versions of the same person and let them meet while you watch or step in:
+
+| How | Isolation | Where |
+|---|---|---|
+| **One chat** voices both | Behavioural only: one model sees both capsules | Any app, voice included (one voice for both) |
+| **Two chats**, you copy lines across | Each chat sees only its own capsule | Any app |
+| **Two kept-alive agents**, relayed word for word | Separate contexts | Coding agents (Claude Code, Codex) |
+
+You can ask for **research mode** at any time. It steps out of the conversation and sorts what was said into supported by a source, plausible, made up in the moment, contested, or a slip past the cutoff. The worked example is [Wang Jingwei in 1910 meeting himself in 1940](examples/historical/wang-jingwei/README.md), a labelled simulation with its sources.
 
 ## Download and install
 
@@ -79,6 +91,9 @@ The interview chat knows your whole life story, so the past self should live som
 - 我想和小时候的自己聊聊。
 - 我想见见十岁时候的自己。
 - 让以前的我问现在的我一些问题。
+- I want to talk to Lu Xun as he was in 1918.
+- 让1910年的汪精卫和1940年的他自己见一面。
+- Let my fifteen-year-old self meet my thirty-year-old self.
 
 **Interview**
 - Interview me about my childhood.
@@ -99,6 +114,8 @@ Real runs with fictional users: [examples/](examples/).
 - **Only what you share.** The skills don't open other files or services and don't search the web for you or your family.
 - **Your AI provider still processes the conversation** under its own policies. The skills can't make processing local or delete provider records.
 - **Isolation has limits.** A new chat isn't automatically clean (memory, custom instructions and styles can carry over), and "reset" inside the same chat doesn't make the model forget.
+- **Historical personas are simulations.** Dialogue is generated, never presented as something the person said. Quotations must be verbatim from a cited source. Atrocities, occupation and collaboration are named plainly, and a persona's documented views aren't softened.
+- **A cutoff is a rule, not real ignorance.** The model still has later history in its training. ThenMe keeps later facts out of the capsule and tells the persona not to know them, and the tests measure how often that fails.
 - **Not therapy, not a psychological assessment.** No diagnoses and no "recovered" memories. You can skip anything or stop at any time. If a conversation becomes distressing, the AI is told to step out of the role and check on you.
 
 Details: [docs/privacy.md](docs/privacy.md) · [docs/platform-compatibility.md](docs/platform-compatibility.md).
@@ -109,13 +126,14 @@ Following [cheatsheet-creator-skill](https://github.com/wyc79/cheatsheet-creator
 
 - **Deterministic:** `python3 scripts/validate.py` checks spec compliance, self-contained links, that Interview stays independent, capsule structure and canary leaks. `python3 -m unittest discover -s tests` checks packaging, the bundled-Interview build and leak detection.
 - **Model-based A/B against a no-skill control**, in clean-context subagents: interviewer next-turn tests, multi-turn simulated interviews, capsule synthesis with canary scans and a clean-context audit, and multi-turn encounters comparing a naive roleplay with Capsule Mode.
-- **Human:** a guide for real voice sessions in consumer apps, which hasn't been done yet.
+- **Historical and two-persona tests:** a fictional historical figure with dated documents and planted future facts, built at two cutoffs and run as a two-persona encounter, comparing one chat with separate agents. The Wang Jingwei example has its own grounding evaluation.
+- **Human:** a guide for real voice sessions in consumer apps, which hasn't been done yet. The historical example hasn't had a historian's review.
 
 Results, including failures and what is still unverified: [docs/evaluation.md](docs/evaluation.md). Design and decisions: [docs/architecture.md](docs/architecture.md). Prior art and methods: [docs/prior-art.md](docs/prior-art.md).
 
 ## Research it builds on
 
-McAdams' Life Story Interview; Levine et al.'s Autobiographical Interview (general vs specific probes); oral-history practice (Columbia, Oral History Association); the NICHD protocol and Cognitive Interview (open questions before cued ones); research on suggestibility and false memories (Loftus; Chan et al. 2024, chatbots that confirm details amplify false memories); childhood amnesia and source monitoring; Park et al.'s interview-grounded agents (interview content predicts a person far better than self-descriptions, but summaries lose how the person talks); TimeChara's point-in-time character hallucination (role-play models leak "future" knowledge); and existing interview skills and AI interviewers (OpenInterviewer, Matt Pocock's grilling skills, Anthropic's skill-creator). See [docs/prior-art.md](docs/prior-art.md) for sources, licences and what was reused (ideas only; no code or prompts were copied).
+McAdams' Life Story Interview; Levine et al.'s Autobiographical Interview (general vs specific probes); oral-history practice (Columbia, Oral History Association); the NICHD protocol and Cognitive Interview (open questions before cued ones); research on suggestibility and false memories (Loftus; Chan et al. 2024, chatbots that confirm details amplify false memories); childhood amnesia and source monitoring; Park et al.'s interview-grounded agents (interview content predicts a person far better than self-descriptions, but summaries lose how the person talks); TimeChara's point-in-time character hallucination (role-play models leak "future" knowledge); and existing interview skills and AI interviewers (OpenInterviewer, Matt Pocock's grilling skills, Anthropic's skill-creator). For the historical extension: time-locked historical models and their leaks (History LLMs, talkie, TypewriterLM's verbatim-quote verifier), multi-agent role-play with private state (Sotopia, CoSER, WarAgent), information leaks when one model plays several people (ConfAIde, FANToM), drift and deference between agents, and documented failures of historical-figure chatbots. See [docs/prior-art.md](docs/prior-art.md) for sources, licences and what was reused (ideas only; no code or prompts were copied).
 
 ## License
 

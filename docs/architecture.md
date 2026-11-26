@@ -1,6 +1,6 @@
 # Architecture
 
-Two skills share one repository: **Interview**, a domain-independent adaptive interviewer, and **ThenMe**, which uses Interview to reconstruct a past self and then lets that past self meet the user. Everything is Markdown read by the host model. There is no runtime, server, API key or database.
+Two skills share one repository: **Interview**, a domain-independent adaptive interviewer, and **ThenMe**, which reconstructs a person at a point in time and lets that persona meet someone. ThenMe's evidence comes from an interview (through Interview), from documents, or both. The persona meets the user (their own past self, or a historical figure) or another version of itself. Everything is Markdown read by the host model. There is no runtime, server, API key or database.
 
 ## Repository layout
 
@@ -13,7 +13,8 @@ then-me-skill/
 │   └── templates/              protocol.md (the protocol interface) · checkpoint.md
 ├── thenme/                     the ThenMe skill (canonical source)
 │   ├── SKILL.md                stages, Interview lookup, rules
-│   ├── references/             profiling-protocol · age-adaptation · persona-synthesis · handoff
+│   ├── references/             profiling-protocol · age-adaptation · historical-research ·
+│   │                           persona-synthesis · handoff · two-persona-encounter
 │   └── templates/              persona-capsule.md (also the single source of the actor rules)
 ├── docs/  examples/  tests/  scripts/
 └── (dist/ is generated, never committed)
@@ -31,11 +32,11 @@ ThenMe ──uses──▶ Interview          Interview ──knows nothing abou
 
 | Interview owns | ThenMe owns |
 |---|---|
-| The per-turn loop (take in → note → update coverage → choose move → ask one question) | Target age, year and event; reconstruction caveat |
-| Question rules and the three question policies (`non-leading`, `open`, `proposals`) | The profiling protocol: *what* to find out about a past self |
+| The per-turn loop (take in → note → update coverage → choose move → ask one question) | Who and when (one persona or two); reconstruction caveat |
+| Question rules and the three question policies (`non-leading`, `open`, `proposals`) | The profiling protocol: *what* to find out about a past self. Documentary research, which doesn't use Interview at all. |
 | Evidence kinds and notes, contradiction handling, uncertainty | ThenMe evidence tags (`era`, `knew_then`, `seed`, `exclude`) |
 | Coverage, sufficiency, user-directed completion, checkpoint | Temporal classification and filtering; persona synthesis |
-| Voice-friendly interviewing | Persona Capsule; validation; handoff and isolation modes |
+| Voice-friendly interviewing | Persona Capsule (one format for every persona); validation; handoff, isolation modes and two-persona levels |
 | Generic outputs | Encounter rules, curiosity, encounter memory, reset and resume |
 
 The interface between them is a **protocol**: a Markdown file in the shape of `interview/templates/protocol.md`. ThenMe's `references/profiling-protocol.md` is one. It `extends: autobiographical`, adds ThenMe's topics and evidence tags, and asks for its own output format. Interview runs it like any other protocol. `scripts/validate.py` fails the build if any file in `interview/` mentions ThenMe.
@@ -65,6 +66,22 @@ Each ZIP has exactly one top-level folder, named like the skill, as the Claude u
 
 ## Data flow and the temporal firewall
 
+Three evidence routes, one capsule format:
+
+```text
+ interview (Interview + profiling protocol) ─┐
+ documents (historical-research.md) ──────────┼─▶ evidence notes, same line format and tags
+ both (a user's diaries plus an interview) ───┘          │
+                                                          ▼  persona-synthesis.md, once per cutoff
+                                              Persona Capsule v2 (one per persona)
+                                              actor rules + This encounter + My world
+```
+
+The firewall checks four things per item: when it happened, when the persona knew it, when the account was written, and whether it carries hindsight. For an interview, hindsight is today's telling (`view=now`). For documents, it's any later account: a memoir, a biography, a historian. Two personas of one person share the research and are filtered separately. The later one has its whole life up to its cutoff, with recent years in detail and distant ones as a summary line. The earlier one never sees the later one's evidence or capsule.
+
+The personal route in detail:
+
+
 ```text
  Session A: profiler (ThenMe + Interview), ideally voice for the interview, text for synthesis
    interview turns ──▶ evidence notes (kind + source/clarity/when/view + era/knew_then/seed/exclude)
@@ -90,6 +107,16 @@ Each ZIP has exactly one top-level folder, named like the skill, as the Claude u
 4. **Tool isolation**: the actor rules forbid lookups. Hosts may still expose tools, and a skill can't remove host tools.
 
 Code-execution sandboxing is irrelevant to all of these: a sandbox doesn't isolate what the model has read.
+
+## Encounter modes and isolation
+
+| Mode | Who meets whom | Mechanism |
+|---|---|---|
+| **A · Personal** | the user and their past self | One capsule, Capsule Mode (handoff.md) |
+| **B · Historical** | the user and a historical persona | One capsule, the same Capsule Mode. Only its This encounter section differs. |
+| **C · Self-to-self** | two versions of one person, the user observing or joining | Two capsules, at one of three levels (two-persona-encounter.md): **1** one model voices both (behavioural isolation only); **2** two chats relayed by the user (context isolation, subject to host memory); **3** two kept-alive subagents relayed word for word (context isolation by construction, in coding agents only) |
+
+Research mode is out of character and runs on the researcher-side records. It sorts statements into supported, plausible reconstruction, extrapolation, contested and boundary crossing. Those records never reach an actor.
 
 ## Three memory layers
 
@@ -118,7 +145,9 @@ Neither per-turn loop needs scripts, JSON state or a second model call. Each use
 | What a protocol is | `interview/templates/protocol.md` |
 | What to ask about a past self | `thenme/references/profiling-protocol.md` |
 | Temporal filtering and validation checklist | `thenme/references/persona-synthesis.md` |
-| How the past self behaves | the **Instructions for the AI** block in `thenme/templates/persona-capsule.md` (copied into every capsule, because the capsule must work without the skill) |
+| How every persona behaves | the **Instructions for the AI** block in `thenme/templates/persona-capsule.md` (copied into every capsule, because the capsule must work without the skill) |
+| Documentary research and source types | `thenme/references/historical-research.md` |
+| Two-persona levels, moderator and research mode | `thenme/references/two-persona-encounter.md` |
 | Host isolation steps | `thenme/references/handoff.md` |
 | Host voice setup for interviews | `interview/references/voice.md` |
 | Platform facts with sources | `docs/platform-compatibility.md` |
