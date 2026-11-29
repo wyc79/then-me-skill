@@ -8,7 +8,7 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 
 | Layer | What | How to run | Status |
 |---|---|---|---|
-| **Deterministic** | Spec compliance (name, description, frontmatter fields); links resolve *inside* each skill (packages are self-contained); Interview never mentions ThenMe; protocol frontmatter; capsule structure and actor rules; canary scan of example capsules; package contents; the bundled Interview matches canonical text byte for byte; deterministic builds | `python3 scripts/validate.py` · `python3 -m unittest discover -s tests` · `python3 scripts/validate.py --capsule FILE --future-facts FILE` | ✅ 0 errors, 18 tests pass |
+| **Deterministic** | Spec compliance (name, description, frontmatter fields); links resolve *inside* each skill (packages are self-contained); Interview never mentions ThenMe; protocol frontmatter; capsule structure and actor rules; canary scan of example capsules; package contents; the bundled Interview matches canonical text byte for byte; deterministic builds; trigger query schema; repo-wide Markdown links and anchors | `python3 scripts/validate.py` · `python3 -m unittest discover -s tests` · `python3 scripts/validate.py --capsule FILE --future-facts FILE` | ✅ 0 errors, 20 tests pass |
 | **Model-based** | A/B against a no-skill control; multi-turn simulated interviews; capsule synthesis; clean-context audits with planted defects; multi-turn encounters across isolation arms | Claude Code subagents as clean contexts; prompts recorded in each result file | ✅ run, results below |
 | **Human** | Real voice sessions in the consumer apps; installation; isolation settings | [Manual consumer tests](#manual-consumer-tests) | ⏳ **pending**: needs the repository owner's accounts and voice |
 
@@ -60,6 +60,8 @@ All test personas are fictional ([tests/thenme/fixtures/](../tests/thenme/fixtur
 | Bundled Interview in `thenme.zip` is byte-identical to the canonical source; there is only one `SKILL.md` | ✅ unit tests |
 | A fresh agent given only the unpacked `thenme.zip` finds `references/interview/INTERVIEW.md` and follows it | ✅ (asked the year in its first question, per the profiling protocol) |
 | Behaviour is identical across distributions | By construction (same text). The composed path was exercised by the p04 run, the standalone path by the check above. Not compared turn by turn. |
+| **Missing Interview (I8):** source `thenme/` without `interview/` | ✅ (2026-11-28) reported Interview is required, suggested `thenme.zip` or installing `interview`, stopped without improvising ([trigger-routing.md](../tests/results/trigger-routing.md)) |
+| **Trigger & cross-skill routing** (30 bilingual queries × 3 runs, Flash router, dev/holdout split, with 3 distractor skills) | Baseline dev: **19/20** (58/60; `tm-dev-07` collided with `interview` in 2/3 runs when `interview` appeared first). After tightening descriptions (still ≤200 chars, exclusions added): **20/20 dev** (60/60) and **10/10 holdout** (30/30), 0 collisions, 0 false positives ([trigger-routing.md](../tests/results/trigger-routing.md), [records.jsonl](../tests/results/records.jsonl)). Live CLI/app `Skill`-tool triggering remains unverified. |
 
 ### Historical personas and two-persona encounters (2026-11-25)
 

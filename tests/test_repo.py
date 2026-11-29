@@ -6,6 +6,7 @@ Standard library only.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tempfile
@@ -42,6 +43,76 @@ class RepoValidation(unittest.TestCase):
             if any(k in f.name for k in ("transcript", "notes", "documents")):  # raw inputs, unlabelled by design
                 continue
             self.assertGreaterEqual(len(validate.CANARY_RE.findall(f.read_text(encoding="utf-8"))), 2, f)
+
+    def test_trigger_queries_schema_and_splits(self):
+        """Trigger query suite has valid splits, unique IDs, and covers both skills plus negatives."""
+        data = json.loads((ROOT / "tests" / "trigger_queries.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(data), 20)
+        ids = [row["id"] for row in data]
+        self.assertEqual(len(ids), len(set(ids)), "duplicate trigger query IDs")
+        for split in ("dev", "holdout"):
+            rows = [r for r in data if r.get("split") == split]
+            self.assertGreater(len(rows), 0, f"missing {split} split")
+            expected = {r.get("expected_skill") for r in rows}
+            self.assertEqual(expected, {"thenme", "interview", "none"}, f"incomplete classes in {split}")
+        for row in data:
+            self.assertTrue(row.get("query", "").strip(), row)
+
+    def test_repo_markdown_links_and_anchors(self):
+        """All relative Markdown links and heading anchors across the repo resolve."""
+        def slugify(heading: str) -> str:
+            h = re.sub(r"[`*_~]", "", heading.strip().lower())
+            h = re.sub(r"[^\w\s-]", "", h)
+            return h.replace(" ", "-")
+
+        anchors_cache: dict[Path, set[str]] = {}
+
+        def anchors_for(path: Path) -> set[str]:
+            if path in anchors_cache:
+                return anchors_cache[path]
+            found: set[str] = set()
+            counts: dict[str, int] = {}
+            in_fence = False
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.lstrip().startswith("```"):
+                    in_fence = not in_fence
+                    continue
+                if in_fence:
+                    continue
+                m = re.match(r"^#{1,6}\s+(.*)$", line)
+                if m:
+                    s = slugify(m.group(1))
+                    if s in counts:
+                        counts[s] += 1
+                        found.add(f"{s}-{counts[s]}")
+                    else:
+                        counts[s] = 0
+                        found.add(s)
+            anchors_cache[path] = found
+            return found
+
+        broken: list[str] = []
+        for md in sorted(ROOT.rglob("*.md")):
+            if any(p in {".git", "dist", "node_modules"} for p in md.parts):
+                continue
+            in_fence = False
+            for lineno, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+                if line.lstrip().startswith("```"):
+                    in_fence = not in_fence
+                    continue
+                if in_fence:
+                    continue
+                for target in validate.LINK_RE.findall(line):
+                    if re.match(r"^[a-z]+:", target):
+                        continue
+                    path_part, _, anchor = target.partition("#")
+                    dest = md if not path_part else (md.parent / path_part).resolve()
+                    if not dest.exists():
+                        broken.append(f"{md.relative_to(ROOT)}:{lineno}: missing target {target}")
+                    elif anchor and not re.match(r"^L\d+(-L\d+)?$", anchor) and dest.is_file():
+                        if anchor not in anchors_for(dest):
+                            broken.append(f"{md.relative_to(ROOT)}:{lineno}: missing anchor {target}")
+        self.assertEqual(broken, [], "\n".join(broken))
 
 
 class CapsuleLeakCheck(unittest.TestCase):

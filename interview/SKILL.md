@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Use when someone wants to be interviewed or to interview another person, by voice or text - memories, life or family history, preferences, user research, requirements, or a character.
+description: Use to be interviewed or interview someone (voice/text) on memories, life/family history, preferences, research, requirements, or characters. Not for job interviews, therapy, or persona roleplay.
 license: MIT
 metadata:
   version: "0.2.0"

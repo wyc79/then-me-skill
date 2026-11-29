@@ -1,6 +1,6 @@
 ---
 name: thenme
-description: Use when someone wants to meet their past self at a chosen age, talk with a historical figure as of a given year, or have two versions of one person meet; or brings a ThenMe capsule or notes.
+description: Use to reconstruct and talk to a past self at an age (starting with an interview), a historical figure at a year, or two versions of one person; or with a ThenMe capsule/notes. Not therapy.
 license: MIT
 metadata:
   version: "0.2.0"

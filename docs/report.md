@@ -50,11 +50,11 @@ This report separates what was **built and verified** from what was **built but 
 - **Anything in native voice mode**, on any host. That includes whether skills stay active after switching to voice or trigger when a chat starts in voice, and how capsules behave with consumer voice models.
 - **Uploading** the ZIPs to Claude (Customize › Skills) or ChatGPT (workspace plans), and whether the claude.ai upload enforces a 200- or 1,024-char description limit.
 - **Isolation settings in the apps**: Claude Incognito or Memory off, ChatGPT Temporary Chat (Unpersonalized) or project-only memory, and whether account-level instructions or styles interfere.
-- **The portable files** in apps without skills (`thenme-portable.md` is about 75 KB; meant to be attached, not pasted).
+- **The portable files** in apps without skills (`thenme-portable.md` is about 110 KB; meant to be attached, not pasted).
 - **Oral-history "guide" and "processing" modes**, the generic protocol's creative-character branch, and checkpoint/resume of an *interview* (the encounter resume was tested).
 - **Correction loop** (bring a capsule back to fix it) end to end.
 - **The silent pre-reply temporal check** in the capsule. It is present in the passing runs, but its own effect wasn't isolated.
-- **ThenMe with Interview missing** (integration check I8).
+- **ThenMe with Interview missing** (integration check I8) — verified 2026-11-28 in clean-context subagent ([trigger-routing.md](../tests/results/trigger-routing.md)). Live `npx skills --skill thenme` CLI install path remains unverified.
 - **Hermes Agent** behaviour with `protocols/`.
 
 ## Platform limitations (from official docs, 2026-11-24)
@@ -101,7 +101,7 @@ Full tables in [evaluation.md](evaluation.md). Headline numbers, all small-n:
 6. **Suggested feelings in real use.** In one real voice session (contents private), the interviewer offered feelings to choose from and asked a "what if" question, despite the `non-leading` rule. The wording was tightened on 2026-11-25. Lab runs couldn't reproduce the failure even before the change, so whether the change helps on consumer voice models is untested ([interview-feelings-ab.md](../tests/results/interview-feelings-ab.md)).
 7. **Interviewer quirks.** It sometimes narrates note-taking ("这个我记下了"), and once over-corrected by leaving the user's thread after an uncertain memory.
 8. **Synthesis needs a capable model.** It is untested on small models.
-9. **Short descriptions** (≤200 chars, for claude.ai) may make the skills trigger less reliably in hosts with many skills. Untested.
+9. **Short descriptions** (≤200 chars, for claude.ai). Simulated metadata routing (30 bilingual queries × 3 runs with 3 distractors) found 1 cross-skill collision (`tm-dev-07`), fixed within ≤200 chars (90/90 post-fix, including 30/30 holdout). Live triggering inside Claude Code / claude.ai with many installed skills remains untested.
 10. **Simulated users** are tidier than real people. Real distress, rambling and inconsistency are untested.
 
 ## Recommended next experiments

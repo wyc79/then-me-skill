@@ -2,7 +2,7 @@
 
 A focused investigation, done on 2026-11-24, before and during implementation. It covers four questions: who has built something like ThenMe, what research says about temporal knowledge boundaries, memory representation and false memories, which interview skills and methods exist, and what to reuse. Host-app capabilities are in [platform-compatibility.md](platform-compatibility.md).
 
-Every starting link was checked. Several were outdated or described inaccurately; those are listed under [Corrections](#corrections-to-the-starting-references).
+Every starting link was checked. Several were outdated or described inaccurately; those are listed under [Corrections](#6-corrections-to-the-starting-references).
 
 **Licensing outcome: no code and no prompt text were copied from any source.** Everything here informed the design at the level of ideas and methods. Attribution is given below.
 

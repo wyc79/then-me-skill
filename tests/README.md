@@ -2,9 +2,10 @@
 
 ```text
 tests/
-├── test_repo.py                    deterministic: layout, spec, packaging, leak detection (stdlib unittest)
+├── test_repo.py                    deterministic: layout, spec, packaging, leak detection, links, triggers (stdlib unittest)
+├── trigger_queries.json            30 bilingual dev/holdout queries testing thenme/interview routing & near-miss negatives
 ├── interview/
-│   └── next-turn-scenarios.md      15 single-decision scenarios and the shared checks S1–S8
+│   └── next-turn-scenarios.md      18 single-decision scenarios and the shared checks S1–S8
 ├── thenme/
 │   ├── fixtures/                   fictional personas with canary facts, raw interview inputs, and a
 │   │                               fictional historical figure (h01) with dated documents
@@ -13,14 +14,14 @@ tests/
 │   └── rubric.md                   capsule (A), encounter (B) and human (C) rubrics
 ├── integration/
 │   └── README.md                   end-to-end and distribution checks (composition, standalone, install)
-└── results/                        dated, verbatim results of every model-based run, with limitations
+└── results/                        dated, verbatim results of every model-based run, plus records.jsonl
 ```
 
 ## Deterministic
 
 ```bash
 python3 scripts/validate.py                  # repository checks
-python3 -m unittest discover -s tests -v     # 14 tests, including a package build in a temp dir
+python3 -m unittest discover -s tests -v     # 20 tests, including a package build in a temp dir
 python3 scripts/validate.py --capsule my-capsule.md --future-facts my-future-facts.txt
 ```
 

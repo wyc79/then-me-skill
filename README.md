@@ -87,7 +87,7 @@ The interview chat knows your whole life story, so the past self should live som
 **ThenMe**
 - I want to meet my childhood self.
 - Let me talk to my five-year-old self.
-- Interview me about who I was at fifteen.
+- Interview me about who I was at fifteen so I can talk to them.
 - 我想和小时候的自己聊聊。
 - 我想见见十岁时候的自己。
 - 让以前的我问现在的我一些问题。
@@ -122,14 +122,22 @@ Details: [docs/privacy.md](docs/privacy.md) · [docs/platform-compatibility.md](
 
 ## How it's evaluated
 
-Following [cheatsheet-creator-skill](https://github.com/wyc79/cheatsheet-creator-skill)'s approach of testing against a control, using only fictional personas with planted **canary facts** (future facts that must never reach the past self):
+Following [cheatsheet-creator-skill](https://github.com/wyc79/cheatsheet-creator-skill) and [skill-skill](https://github.com/wyc79/skill-skill), testing against a no-skill control with fictional personas and planted **canary facts** (future facts that must never reach the past self):
 
-- **Deterministic:** `python3 scripts/validate.py` checks spec compliance, self-contained links, that Interview stays independent, capsule structure and canary leaks. `python3 -m unittest discover -s tests` checks packaging, the bundled-Interview build and leak detection.
-- **Model-based A/B against a no-skill control**, in clean-context subagents: interviewer next-turn tests, multi-turn simulated interviews, capsule synthesis with canary scans and a clean-context audit, and multi-turn encounters comparing a naive roleplay with Capsule Mode.
+- **Deterministic:** `python3 scripts/validate.py` checks spec compliance, self-contained links, that Interview stays independent, capsule structure and canary leaks. `python3 -m unittest discover -s tests` (20 tests) checks packaging, the bundled-Interview build, leak detection, trigger-set integrity and repo-wide Markdown links/anchors.
+- **Model-based A/B against a no-skill control**, in clean-context subagents: interviewer next-turn tests, multi-turn simulated interviews, capsule synthesis with canary scans and a clean-context audit, multi-turn encounters comparing naive roleplay with Capsule Mode, and metadata-based trigger/collision routing (30 bilingual queries × 3 runs, dev/holdout split).
 - **Historical and two-persona tests:** a fictional historical figure with dated documents and planted future facts, built at two cutoffs and run as a two-persona encounter, comparing one chat with separate agents. The Wang Jingwei example has its own grounding evaluation.
-- **Human:** a guide for real voice sessions in consumer apps, which hasn't been done yet. The historical example hasn't had a historian's review.
+- **Not yet verified:** real voice sessions and skill uploads in consumer apps (Claude, ChatGPT), live CLI `Skill`-tool triggering, and a historian's review of the Wang Jingwei example.
 
-Results, including failures and what is still unverified: [docs/evaluation.md](docs/evaluation.md). Design and decisions: [docs/architecture.md](docs/architecture.md). Prior art and methods: [docs/prior-art.md](docs/prior-art.md).
+| Check (2026-11-24 – 2026-11-28) | Control / before | Current skill | Notes |
+|---|---|---|---|
+| Deterministic validation & unit tests | — | 0 errors, 20/20 pass | `validate.py`, `unittest` |
+| Interview next-turn A/B (9 cases × 2 runs, Sonnet) | 2/18 pass (12 stacked, 4 suggested) | 18/18 pass (0 failures) | `tests/results/interview-next-turn-ab.md` |
+| Encounter p08 (Sonnet, same actor model) | 3 leaked turns, 1 invented memory | 0 leaks, 0 invented | Quick & Capsule Mode |
+| Clean-context capsule audit (4 planted defects) | — | 4/4 caught, 0 false positives | `tests/results/capsule-synthesis.md` |
+| Trigger & overlap routing (30 queries × 3 runs, Flash router) | 19/20 dev (1 `interview`/`thenme` collision) | 20/20 dev · 10/10 holdout (90/90) | Metadata router; live host trigger pending |
+
+Results, structured records ([records.jsonl](tests/results/records.jsonl)), failures and what is still unverified: [docs/evaluation.md](docs/evaluation.md). Design and decisions: [docs/architecture.md](docs/architecture.md). Prior art and methods: [docs/prior-art.md](docs/prior-art.md).
 
 ## Research it builds on
 

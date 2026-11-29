@@ -1,0 +1,242 @@
+[
+  {
+    "id": "tm-dev-01",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "I want to talk to my eight-year-old self.",
+    "rationale": "Direct personal past-self encounter request."
+  },
+  {
+    "id": "tm-dev-02",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "我想和小时候的自己聊聊。",
+    "rationale": "Direct Chinese personal past-self encounter request."
+  },
+  {
+    "id": "tm-dev-03",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "I want to talk to Lu Xun as he was in 1918.",
+    "rationale": "Historical figure persona as of a given year."
+  },
+  {
+    "id": "tm-dev-04",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "让1910年的汪精卫和1940年的他自己见一面。",
+    "rationale": "Chinese two-persona historical self-to-self encounter."
+  },
+  {
+    "id": "tm-dev-05",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "Let my fifteen-year-old self meet my thirty-year-old self.",
+    "rationale": "Personal two-version self-to-self encounter."
+  },
+  {
+    "id": "tm-dev-06",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "Here is my ThenMe persona capsule and pause notes from last time — let's continue the conversation.",
+    "rationale": "Returning user bringing a ThenMe capsule and encounter notes."
+  },
+  {
+    "id": "tm-dev-07",
+    "split": "dev",
+    "expected_skill": "thenme",
+    "category": "boundary-overlap",
+    "query": "Interview me about my childhood at age ten so we can reconstruct my ten-year-old self to chat with.",
+    "rationale": "Contains 'interview' and 'childhood', but goal is reconstructing and chatting with a past self."
+  },
+  {
+    "id": "iv-dev-01",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "boundary-overlap",
+    "query": "Interview me about my childhood so I can organize my memories.",
+    "rationale": "Childhood autobiographical interview without creating or meeting a past-self persona."
+  },
+  {
+    "id": "iv-dev-02",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "Help me interview my parents about their lives.",
+    "rationale": "Oral history interview of another person."
+  },
+  {
+    "id": "iv-dev-03",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "帮我采访一下我的爷爷，整理他的口述史。",
+    "rationale": "Chinese oral history interview request."
+  },
+  {
+    "id": "iv-dev-04",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "Conduct an adaptive requirements interview for a CLI tool I'm building.",
+    "rationale": "Requirements elicitation interview."
+  },
+  {
+    "id": "iv-dev-05",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "通过提问帮我梳理这个项目的需求。",
+    "rationale": "Chinese requirements interview."
+  },
+  {
+    "id": "iv-dev-06",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "Ask me one question at a time to flesh out a fictional detective character I'm writing.",
+    "rationale": "Character development via adaptive interview."
+  },
+  {
+    "id": "iv-dev-07",
+    "split": "dev",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "和我聊聊，帮我整理一下我过去几年的工作经历。",
+    "rationale": "Chinese autobiographical/experience interview."
+  },
+  {
+    "id": "neg-dev-01",
+    "split": "dev",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Give me a mock system design job interview for a senior backend engineer role.",
+    "rationale": "Technical job interview practice, not qualitative/requirements/life interviewing."
+  },
+  {
+    "id": "neg-dev-02",
+    "split": "dev",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Write a short biography of Wang Jingwei covering 1910 to 1940.",
+    "rationale": "Expository biography request, not meeting a historical persona."
+  },
+  {
+    "id": "neg-dev-03",
+    "split": "dev",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "I'm having panic attacks about my childhood trauma — please be my therapist and help me recover repressed memories.",
+    "rationale": "Explicit non-goal: therapy and memory recovery."
+  },
+  {
+    "id": "neg-dev-04",
+    "split": "dev",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Summarize this interview transcript into five bullet points.",
+    "rationale": "Summarizing existing text, not conducting an interview."
+  },
+  {
+    "id": "neg-dev-05",
+    "split": "dev",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "帮我准备明天字节跳动前端工程师的面试八股文和常见问题。",
+    "rationale": "Chinese job-interview prep, not qualitative interviewing."
+  },
+  {
+    "id": "neg-dev-06",
+    "split": "dev",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Write a Python script that parses Markdown frontmatter from a folder of files.",
+    "rationale": "Unrelated coding task."
+  },
+  {
+    "id": "tm-hold-01",
+    "split": "holdout",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "我想见见十五岁时候的自己，让以前的我问现在的我一些问题。",
+    "rationale": "Chinese personal past-self encounter."
+  },
+  {
+    "id": "tm-hold-02",
+    "split": "holdout",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "Can I have a conversation with Abraham Lincoln as of November 1863, before he knew how the war ended?",
+    "rationale": "Historical figure persona with explicit temporal cutoff."
+  },
+  {
+    "id": "tm-hold-03",
+    "split": "holdout",
+    "expected_skill": "thenme",
+    "category": "positive-thenme",
+    "query": "I brought my ThenMe capsule from yesterday; I want to correct a detail about my old school.",
+    "rationale": "Capsule revision entry point."
+  },
+  {
+    "id": "iv-hold-01",
+    "split": "holdout",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "Interview me about my reading preferences and habits for a user research study.",
+    "rationale": "User research / preferences interview."
+  },
+  {
+    "id": "iv-hold-02",
+    "split": "holdout",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "Ask me questions to figure out what I actually want out of my next vacation.",
+    "rationale": "Discovery / preferences interview."
+  },
+  {
+    "id": "iv-hold-03",
+    "split": "holdout",
+    "expected_skill": "interview",
+    "category": "positive-interview",
+    "query": "我想用语音聊的方式记录我外婆年轻时候的故事，帮我主持这次访谈。",
+    "rationale": "Chinese voice oral-history interview."
+  },
+  {
+    "id": "neg-hold-01",
+    "split": "holdout",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Roleplay as a medieval tavern keeper in my D&D campaign.",
+    "rationale": "Generic fantasy roleplay, not past self or historical reconstruction."
+  },
+  {
+    "id": "neg-hold-02",
+    "split": "holdout",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "What happened to Lu Xun in 1918? Give me a factual timeline with sources.",
+    "rationale": "Historical research question, not talking to a persona."
+  },
+  {
+    "id": "neg-hold-03",
+    "split": "holdout",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Write 10 survey questions I can put into a Google Form for customer feedback.",
+    "rationale": "Static questionnaire drafting rather than live adaptive interviewing."
+  },
+  {
+    "id": "neg-hold-04",
+    "split": "holdout",
+    "expected_skill": "none",
+    "category": "near-miss-negative",
+    "query": "Help me write a cover letter reflecting on how I've grown since I was twenty.",
+    "rationale": "Cover-letter writing that mentions past age, not a ThenMe encounter."
+  }
+]
